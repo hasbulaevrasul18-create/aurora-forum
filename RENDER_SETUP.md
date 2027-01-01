@@ -1,4 +1,4 @@
-# Aurelian Bot — Render
+# Гриша AI — Render
 
 1. Распакуйте архив. Загрузите содержимое папки Aurelian_Bot_v17_fixed в корень репозитория GitHub (не сам ZIP).
 2. Render → New → Web Service → подключите репозиторий. Runtime: Python.

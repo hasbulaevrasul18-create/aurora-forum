@@ -87,7 +87,7 @@ async def profile_text(user):
         pass
     title_line = f"🎖 Титул: <b>{esc(active_title)}</b>\n" if active_title else ""
     return (
-        f"👤 <b>Профиль Aurelian RP</b>\n\n"
+        f"👤 <b>Профиль Гриши AI</b>\n\n"
         f"🆔 ID: <code>{user['seq_id']}</code>\n"
         f"👤 User ID: <code>{user['user_id']}</code>\n"
         f"🎮 Ник: <b>{esc(nick) if nick else '— не указан'}</b>\n"
@@ -221,7 +221,7 @@ async def cmd_start(message: Message, bot: Bot, state: FSMContext):
     if kb:
         return await message.answer("👋 Привет!\n\nПодпишись на каналы ниже:", reply_markup=kb)
     await show_profile(message, user)
-    await send_media(message, "home", "🌌 <b>Добро пожаловать в AURELIAN RP BOT!</b>\nИграй, развивайся, собирай имущество и открывай новые возможности.")
+    await send_media(message, "home", "🌌 <b>Добро пожаловать в ГРИША AI!</b>\nИграй, развивайся, собирай имущество и открывай новые возможности.")
     if not user.get("game_nick"):
         await ask_nick(message, state)
 

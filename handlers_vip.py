@@ -1,4 +1,4 @@
-"""VIP-магазин Aurelian: оплата игровыми монетами, СБП или CryptoBot."""
+"""VIP-магазин Гриши AI: оплата игровыми монетами, СБП или CryptoBot."""
 import logging
 import time
 
@@ -68,7 +68,7 @@ async def cb_vip_coins(cq: CallbackQuery):
         [Btn(text="◀️ Отмена", callback_data="menu:vip")],
     ])
     await cq.message.answer(
-        f"💎 <b>Покупка AURELIAN VIP</b>\n\nСрок: <b>{days} дней</b>\nЦена: <b>{fmt_num(plan['coins'])} 🪙</b>\n\n"
+        f"💎 <b>Покупка ГРИША AI VIP</b>\n\nСрок: <b>{days} дней</b>\nЦена: <b>{fmt_num(plan['coins'])} 🪙</b>\n\n"
         "После подтверждения монеты будут списаны, а срок VIP добавится к текущему.", reply_markup=kb
     )
     await cq.answer()
@@ -84,7 +84,7 @@ async def cb_vip_confirm(cq: CallbackQuery):
     if not ok:
         return await cq.answer(msg, show_alert=True)
     await cq.message.edit_text(
-        f"👑 <b>AURELIAN VIP активирован!</b>\n\n{await status_line(cq.from_user.id)}\n\nВсе преимущества уже действуют.",
+        f"👑 <b>ГРИША AI VIP активирован!</b>\n\n{await status_line(cq.from_user.id)}\n\nВсе преимущества уже действуют.",
         reply_markup=back_kb("menu:vip"),
     )
     await cq.answer("VIP активирован!")
@@ -106,7 +106,7 @@ async def cb_vip_rub(cq: CallbackQuery):
     if not config.SBP_PHONE and not config.CRYPTO_TOKEN:
         return await cq.answer("Оплата рублями пока не настроена администратором", show_alert=True)
     await cq.message.answer(
-        f"💎 <b>AURELIAN VIP за рубли</b>\n\nСрок: <b>{days} дней</b>\nСтоимость: <b>{plan['rub']} ₽</b>\n\nВыбери способ оплаты:",
+        f"💎 <b>ГРИША AI VIP за рубли</b>\n\nСрок: <b>{days} дней</b>\nСтоимость: <b>{plan['rub']} ₽</b>\n\nВыбери способ оплаты:",
         reply_markup=Kb(inline_keyboard=rows),
     )
     await cq.answer()
@@ -146,7 +146,7 @@ async def vip_sbp_photo(message: Message, state: FSMContext, bot):
         await bot.send_photo(
             config.OWNER_ID,
             photo=message.photo[-1].file_id,
-            caption=(f"💎 <b>Заявка на AURELIAN VIP</b>\n\n#{pid}\n👤 <code>{message.from_user.id}</code> {esc(message.from_user.full_name)}\n"
+            caption=(f"💎 <b>Заявка на ГРИША AI VIP</b>\n\n#{pid}\n👤 <code>{message.from_user.id}</code> {esc(message.from_user.full_name)}\n"
                      f"Срок: <b>{days} дней</b>\nСумма: <b>{plan['rub']} ₽</b>"),
             reply_markup=payment_review_kb(pid),
         )
@@ -178,7 +178,7 @@ async def cb_vip_crypto(cq: CallbackQuery):
             async with session.post(
                 "https://pay.crypt.bot/api/createInvoice",
                 headers={"Crypto-Pay-API-Token": config.CRYPTO_TOKEN},
-                json={"asset": "USDT", "amount": str(usd), "description": f"Aurelian VIP на {days} дней",
+                json={"asset": "USDT", "amount": str(usd), "description": f"Гриша AI VIP на {days} дней",
                       "payload": f"vip:{cq.from_user.id}:{days}", "expires_in": 3600},
                 timeout=aiohttp.ClientTimeout(total=10),
             ) as response:
@@ -190,7 +190,7 @@ async def cb_vip_crypto(cq: CallbackQuery):
         await db.update_payment(pid, kind="vip", invoice_id=str(invoice.get("invoice_id", "")))
         await db.log(cq.from_user.id, "vip_payment_create", f"#{pid} CryptoBot {days} days")
         await cq.message.answer(
-            f"🪙 <b>CryptoBot • AURELIAN VIP</b>\n\nСрок: <b>{days} дней</b>\nСумма: <b>{usd}$</b>\n\nОплати счёт, затем нажми «Проверить оплату».",
+            f"🪙 <b>CryptoBot • ГРИША AI VIP</b>\n\nСрок: <b>{days} дней</b>\nСумма: <b>{usd}$</b>\n\nОплати счёт, затем нажми «Проверить оплату».",
             reply_markup=Kb(inline_keyboard=[
                 [Btn(text="💳 Оплатить", url=invoice["bot_invoice_url"])],
                 [Btn(text="🔄 Проверить оплату", callback_data=f"vip:check:{pid}")],
@@ -232,7 +232,7 @@ async def cb_vip_check(cq: CallbackQuery, bot):
     ok, result = await approve_payment(pid, bot)
     if not ok:
         return await cq.answer(result, show_alert=True)
-    await cq.message.edit_text("✅ <b>Оплата подтверждена!</b> AURELIAN VIP активирован.", reply_markup=back_kb("menu:vip"))
+    await cq.message.edit_text("✅ <b>Оплата подтверждена!</b> ГРИША AI VIP активирован.", reply_markup=back_kb("menu:vip"))
     await cq.answer("VIP активирован!")
 
 

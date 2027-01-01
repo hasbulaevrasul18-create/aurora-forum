@@ -1,4 +1,4 @@
-"""Turso HTTP-транспорт (Hrana v2 over HTTP pipeline) для Aurelian RP Bot.
+"""Turso HTTP-транспорт (Hrana v2 over HTTP pipeline) для Гриша AI.
 
 Зачем модуль нужен
 ------------------

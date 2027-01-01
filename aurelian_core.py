@@ -1,4 +1,4 @@
-"""Ядро расширений Aurelian RP Bot: схемы таблиц, блокировки конкурентности,
+"""Ядро расширений Гриша AI: схемы таблиц, блокировки конкурентности,
 атомарные транзакции, идемпотентный реестр начислений и динамические настройки.
 
 Строго сохраняет все существующие таблицы и данные (SQLite + Turso / libSQL).
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS aurelian_kv (
     updated_at INTEGER DEFAULT 0
 );
 
--- Премиальная валюта (Кристаллы Aurelian 💠) и бонусные счётчики
+-- Премиальная валюта (Кристаллы Гриши AI 💠) и бонусные счётчики
 CREATE TABLE IF NOT EXISTS aurelian_wallets (
     user_id INTEGER PRIMARY KEY,
     gems INTEGER NOT NULL DEFAULT 0,
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS aurelian_idempotency (
     created_at INTEGER NOT NULL
 );
 
--- Раздел 0: Управление Android-лаунчером Aurelian
+-- Раздел 0: Управление Android-лаунчером Гриши AI
 CREATE TABLE IF NOT EXISTS launcher_news (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     tag TEXT NOT NULL DEFAULT 'НОВОСТЬ',
@@ -534,19 +534,19 @@ async def load_vip_plans_from_kv() -> dict[int, dict[str, int]]:
 async def seed_aurelian_defaults() -> None:
     now = int(time.time())
 
-    # Начальные новости лаунчера Aurelian
+    # Начальные новости лаунчера Гриши AI
     async with db.conn.execute("SELECT COUNT(*) AS cnt FROM launcher_news") as cur:
         news_cnt = int((await cur.fetchone())["cnt"])
     if news_cnt == 0:
         starter_news = [
-            ("ОБНОВЛЕНИЕ", "Добро пожаловать на Aurelian RP!",
-             "Официальный мобильный лаунчер Aurelian RP запущен: прямая интеграция с SAMP 188.127.241.8:7777, защита целостности кэша и 120 FPS.",
+            ("ОБНОВЛЕНИЕ", "Добро пожаловать на Гриша AI!",
+             "Официальный мобильный лаунчер Гриша AI запущен: прямая интеграция с SAMP 188.127.241.8:7777, защита целостности кэша и 120 FPS.",
              "05.12.2026", 1),
-            ("АКЦИЯ", "Стартовый промокод #AURELIAN",
-             "Введите #AURELIAN на сервере или в официальном боте @AurelianRP и получите стартовый капитал, VIP-бонус и кристаллы!",
+            ("АКЦИЯ", "Стартовый промокод #GRISHA",
+             "Введите #GRISHA на сервере или в официальном боте @GrishaaAI и получите стартовый капитал, VIP-бонус и кристаллы!",
              "05.12.2026", 0),
             ("ВАЖНО", "Честная игра — без чит-лоадеров",
-             "В лаунчере Aurelian полностью удалены CLEO, AML и MonetLoader для стабильной работы клиента и честной экономики.",
+             "В лаунчере Гриши AI полностью удалены CLEO, AML и MonetLoader для стабильной работы клиента и честной экономики.",
              "05.12.2026", 0),
         ]
         for tag, title, summary, dlabel, pinned in starter_news:
@@ -561,7 +561,7 @@ async def seed_aurelian_defaults() -> None:
         off_cnt = int((await cur.fetchone())["cnt"])
     if off_cnt == 0:
         offers = [
-            ("starter_pack", "🚀 Стартовый набор Aurelian",
+            ("starter_pack", "🚀 Стартовый набор Гриши AI",
              "25 000 🪙 + 50 💠 + 7 дней VIP + 3 билета кейсов (1 раз на аккаунт)",
              "rub", 39, 25000, 50, 7, 3, 1, 0),
             ("tycoon_bundle", "💼 Пакет Магната",
@@ -582,10 +582,10 @@ async def seed_aurelian_defaults() -> None:
                 row,
             )
 
-    # Начальный промокод #AURELIAN
+    # Начальный промокод #GRISHA
     await db.conn.execute(
         "INSERT OR IGNORE INTO promo_codes_v2(code, coins, rub, gems, vip_days, tickets, xp, max_uses, used_count, expires_at, enabled, created_at) "
-        "VALUES('AURELIAN', 15000, 0, 25, 3, 2, 150, 100000, 0, 0, 1, ?)",
+        "VALUES('GRISHA', 15000, 0, 25, 3, 2, 150, 100000, 0, 0, 1, ?)",
         (now,),
     )
 

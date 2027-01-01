@@ -121,16 +121,16 @@ CATALOG_EXTRA = [
 ("house","villa","🏡 Вилла","villa",3000000,2100000,1,{"garage":2,"rooms":5}),
 ("house","penthouse","🌆 Пентхаус","city",25000000,17500000,1,{"garage":3,"rooms":8}),
 ("house","royal","👑 Royal Residence","elite",100000000,70000000,1,{"garage":5,"rooms":12}),
-("car","hatch","🚗 Aurelian Hatch","economy",90000,60000,1,{"speed":125}),
-("car","sedan","🚘 Aurelian Sedan","economy",220000,145000,1,{"speed":145}),
-("car","offroad","🚙 Aurelian Offroad","suv",800000,540000,1,{"speed":185}),
-("car","gt","🏎 Aurelian GT","sport",2500000,1750000,1,{"speed":275}),
-("car","hyper","🚀 Aurelian Hyper","super",25000000,17500000,1,{"speed":380}),
-("car","limousine","🚘 Aurelian Limousine","luxury",30000000,21000000,1,{"speed":220}),
-("car","helicopter","🚁 Aurelian Helicopter","special",75000000,52500000,1,{"speed":300}),
-("car","jet","✈️ Aurelian Jet","special",250000000,175000000,1,{"speed":900}),
-("car","police","🚓 Aurelian Police","special",15000000,0,1,{"speed":260}),
-("car","ambulance","🚑 Aurelian Medical","special",18000000,0,1,{"speed":230}),
+("car","hatch","🚗 Grisha Hatch","economy",90000,60000,1,{"speed":125}),
+("car","sedan","🚘 Grisha Sedan","economy",220000,145000,1,{"speed":145}),
+("car","offroad","🚙 Grisha Offroad","suv",800000,540000,1,{"speed":185}),
+("car","gt","🏎 Grisha GT","sport",2500000,1750000,1,{"speed":275}),
+("car","hyper","🚀 Grisha Hyper","super",25000000,17500000,1,{"speed":380}),
+("car","limousine","🚘 Grisha Limousine","luxury",30000000,21000000,1,{"speed":220}),
+("car","helicopter","🚁 Grisha Helicopter","special",75000000,52500000,1,{"speed":300}),
+("car","jet","✈️ Grisha Jet","special",250000000,175000000,1,{"speed":900}),
+("car","police","🚓 Grisha Police","special",15000000,0,1,{"speed":260}),
+("car","ambulance","🚑 Grisha Medical","special",18000000,0,1,{"speed":230}),
 ("business","foodtruck","🍔 Фудтрак","food",250000,175000,1,{"income":9000}),
 ("business","bakery","🥐 Пекарня","food",1200000,840000,1,{"income":42000}),
 ("business","pharmacy","💊 Аптека","service",5000000,3500000,1,{"income":150000}),
@@ -168,7 +168,7 @@ async def catalog_cmd(m:Message):
         [InlineKeyboardButton(text="🏢 Бизнесы",callback_data="catalog:business")],
         [InlineKeyboardButton(text="◀️ Назад",callback_data="menu:back")]
     ]
-    text="📚 <b>Каталоги Aurelian</b>\n\n"+ "\n".join(f"{r['kind']}: {r['n']} позиций" for r in data)
+    text="📚 <b>Каталоги Гриши AI</b>\n\n"+ "\n".join(f"{r['kind']}: {r['n']} позиций" for r in data)
     await m.answer(text,reply_markup=kb(buttons))
 
 @router.callback_query(F.data.startswith("catalog:"))
@@ -206,7 +206,7 @@ def admin_kb():
 @router.callback_query(F.data=="admin:complete")
 async def complete_admin(cq:CallbackQuery):
     if not await owner(cq): return await cq.answer("⛔",show_alert=True)
-    await cq.message.edit_text("🛠 <b>AURELIAN — полное управление</b>\n\nВсе новые системы управляются inline-кнопками.",reply_markup=admin_kb()); await cq.answer()
+    await cq.message.edit_text("🛠 <b>ГРИША AI — полное управление</b>\n\nВсе новые системы управляются inline-кнопками.",reply_markup=admin_kb()); await cq.answer()
 
 @router.callback_query(F.data.startswith("complete:"))
 async def complete_section(cq:CallbackQuery):
@@ -540,4 +540,4 @@ async def complete_health(m:Message):
     for table in ("economy_catalog","trade3","trade3_items","moderation_config","property_units","business_stats","vehicle_stats"):
         async with db.conn.execute("SELECT COUNT(*) n FROM "+table) as cur: n=(await cur.fetchone())["n"]
         checks.append(f"{table}: {n}")
-    await m.answer("🩺 <b>Aurelian systems health</b>\n"+"\n".join(checks))
+    await m.answer("🩺 <b>Grisha AI systems health</b>\n"+"\n".join(checks))

@@ -248,7 +248,7 @@ async def list_provider_models() -> list[dict[str, Any]]:
     async with aiohttp.ClientSession(timeout=timeout) as session:
         for prov in providers() + keyless_extra():
             url = f"{prov['base'].rstrip('/')}/models"
-            headers = {"User-Agent": "AurelianBot/27"}
+            headers = {"User-Agent": "GrishaAI/28"}
             if prov.get("key"):
                 headers["Authorization"] = f"Bearer {prov['key']}"
             row = {"base": prov["base"], "key_tail": (prov.get("key") or "")[-6:], "ok": False,
@@ -440,7 +440,7 @@ async def _ask_model(session: aiohttp.ClientSession, model: str, messages: list[
     headers = {"Authorization": f"Bearer {key or api_key()}", "Content-Type": "application/json",
                # OpenRouter любит эти два заголовка, остальные провайдеры их игнорируют
                "HTTP-Referer": "https://aurelian56.onrender.com",
-               "X-Title": "Aurelian RP Bot"}
+               "X-Title": "Гриша AI"}
     try:
         async with session.post(f"{(base or base_url()).rstrip('/')}/chat/completions",
                                 json=payload, headers=headers) as resp:

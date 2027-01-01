@@ -129,7 +129,7 @@ async def start_http_server(app: web.Application | None = None) -> web.AppRunner
     await runner.setup()
     port = int(os.getenv("PORT", "8080"))
     await web.TCPSite(runner, "0.0.0.0", port).start()
-    log.info("HTTP-сервер Aurelian RP (Портал + API лаунчера) запущен на порту %s", port)
+    log.info("HTTP-сервер Гриша AI (Портал + API лаунчера) запущен на порту %s", port)
     return runner
 
 
@@ -301,7 +301,7 @@ COMMANDS = [
 
     BotCommand(command="donate", description="Донат 💎"),
 
-    BotCommand(command="vip", description="AURELIAN VIP 👑"),
+    BotCommand(command="vip", description="ГРИША AI VIP 👑"),
 
     BotCommand(command="empire", description="Империя: бизнесы, дома, авто 🏙"),
 
@@ -315,7 +315,7 @@ COMMANDS = [
 
     BotCommand(command="bracket", description="Турнирная сетка и события 🏆"),
 
-    BotCommand(command="hub", description="Центр управления Aurelian 🎛"),
+    BotCommand(command="hub", description="Центр управления Гриши AI 🎛"),
 
     # /launcher_admin убран из меню (лимит 100, доступен через /hub), сама команда работает
 
@@ -459,7 +459,7 @@ async def main():
     dp.include_router(guard_pro.router)       # 🛡 защита на кнопках: /shield, .guard, капча, рейд-щит
     dp.include_router(anon_channel.router)    # 📣 каналы и анонимные посты: /post, /channels, .as
     dp.include_router(broadcast_center.router)  # 📢 рабочая рассылка по всем чатам: /broadcast
-    dp.include_router(aurelian_launcher_router)     # 📱 управление лаунчером Aurelian
+    dp.include_router(aurelian_launcher_router)     # 📱 управление лаунчером Гриши AI
     dp.include_router(aurelian_admin_hub_router)    # 🎛 единый центр управления + бэкапы + Turso
     dp.include_router(aurelian_economy_router)      # 🏙 расширенная экономика + маркет + P2P
     dp.include_router(aurelian_vip_donate_router)   # 👑 VIP 7/30/90 + наборы + кристаллы + кейсы v2

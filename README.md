@@ -333,10 +333,10 @@
 
 ---
 
-# 👑 AURELIAN RP — расширение сборки (10 разделов + Лаунчер + Turso)
+# 👑 ГРИША AI — расширение сборки (10 разделов + Лаунчер + Turso)
 
 > Этот раздел добавлен поверх оригинальной документации Aurora Bot и описывает
-> новую экосистему Aurelian RP. Всё описанное ниже уже включено в `main.py`.
+> новую экосистему Гриша AI. Всё описанное ниже уже включено в `main.py`.
 
 ## Быстрый старт (обязательный минимум)
 ```bash
@@ -369,17 +369,17 @@ python portal_server.py       # http://0.0.0.0:8080
 
 | Маршрут | Назначение |
 |---|---|
-| `GET /` | веб-портал Aurelian RP + интерактивное превью лаунчера |
+| `GET /` | веб-портал Гриши AI + интерактивное превью лаунчера |
 | `GET /preview` | оригинальное живое демо лаунчера (`preview.html`) с демо-кнопками |
 | `GET /assets/<file>` | раздача ассетов портала (`bg.png`, `logo.png`, ...) |
 | `GET /api/launcher`, `/launcher.json` | живой конфиг для APK (CORS `*`) |
 | `GET/POST /api/demo/*` | демо-ручки превью: `toggle-emergency`, `add-news`, `delete-news` |
 | `GET /api/server-status` | UDP-статус SAMP `188.127.241.8:7777` |
-| `GET /download/Aurelian_Launcher.apk` | раздача APK |
+| `GET /download/GrishaAI_Launcher.apk` | раздача APK |
 | `GET /health`, `/healthz` | аптайм-проверка |
 
 ## Лаунчер
-`Aurelian_Launcher.apk` — 34.73 MiB, подписи v1/v2/v3, zipaligned. Удалены чит-загрузчики
+`GrishaAI_Launcher.apk` — 34.73 MiB, подписи v1/v2/v3, zipaligned. Удалены чит-загрузчики
 (`libCLEO`, `libAML`, `libmonetloader`, `libluajit-5.1`), вырезаны хуки в `SAMP.smali`/`GTASA.smali`,
 добавлены классы `com.sampmobilerp.launcher.aurelian.*` и `assets/aurelian_config.json`.
 

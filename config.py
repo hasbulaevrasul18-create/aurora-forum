@@ -323,20 +323,19 @@ CASE_JACKPOT_MULT = 20           # выплата ≥ x20 от цены кейс
 XP_GAME_MIN_BET = 50             # ставки меньше этой XP не дают (чтобы не фармить уровни ставками по 10 🪙)
 XP_GAME_DAILY_CAP = 600          # максимум XP за игры в сутки
 
-# ───────── 👑 AURELIAN RP — Официальный бренд, сервер и база данных ─────────
-PROJECT_NAME = "Aurelian RP"
-PROJECT_SHORT = "Aurelian"
-OFFICIAL_TG_TAG = "@AurelianRP"
-OFFICIAL_TG_URL = os.getenv("OFFICIAL_TG_URL", "https://t.me/AurelianRP")
-OFFICIAL_VK_TAG = "@AurelianRP"
-OFFICIAL_VK_URL = os.getenv("OFFICIAL_VK_URL", "https://vk.com/AurelianRP")
-OFFICIAL_SITE_URL = os.getenv("OFFICIAL_SITE_URL", "https://aurelian.layero.app")
+# ───────── 👑 ГРИША AI — Официальный бренд, сервер и база данных ─────────
+PROJECT_NAME = "Гриша AI"
+PROJECT_SHORT = "Гриша AI"
+OFFICIAL_TG_TAG = "@GrishaaAI"
+OFFICIAL_TG_URL = os.getenv("OFFICIAL_TG_URL", "https://t.me/GrishaaAI")
+OFFICIAL_VK_TAG = "@GrishaaAI"
+OFFICIAL_VK_URL = os.getenv("OFFICIAL_VK_URL", "https://t.me/GrishaaAI")
+OFFICIAL_SITE_URL = os.getenv("OFFICIAL_SITE_URL", "https://t.me/GrishaaAI")
 # ── официальные каналы проекта (v28) ──
 GRISHA_CHANNEL_TAG = os.getenv("GRISHA_CHANNEL_TAG", "@GrishaaAI")
 GRISHA_CHANNEL_URL = os.getenv("GRISHA_CHANNEL_URL", "https://t.me/GrishaaAI")
 OFFICIAL_CHANNELS = [
     ("📢 Канал Гриши AI", GRISHA_CHANNEL_TAG, GRISHA_CHANNEL_URL),
-    ("🎮 Aurelian RP", OFFICIAL_TG_TAG, OFFICIAL_TG_URL),
 ]
 
 

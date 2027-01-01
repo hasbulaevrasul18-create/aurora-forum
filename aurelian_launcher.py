@@ -1,10 +1,10 @@
-"""Управление Android-лаунчером Aurelian RP из Inline-админки бота + HTTP API.
+"""Управление Android-лаунчером Гриша AI из Inline-админки бота + HTTP API.
 
-Маршруты (раздаются встроенным веб-сервером бота на aurelian.layero.app):
-- GET /api/launcher и GET /launcher.json — живой конфиг для Aurelian_Launcher.apk
+Маршруты (раздаются встроенным веб-сервером бота):
+- GET /api/launcher и GET /launcher.json — живой конфиг для GrishaAI_Launcher.apk
 - GET /api/server-status — UDP-статус SAMP сервера 188.127.241.8:7777
-- GET /download/Aurelian_Launcher.apk — скачивание актуального APK
-- GET / — официальный веб-портал и интерактивное превью лаунчера Aurelian RP
+- GET /download/GrishaAI_Launcher.apk — скачивание актуального APK
+- GET / — официальный веб-портал и интерактивное превью лаунчера Гриша AI
 - GET /preview — оригинальное живое демо лаунчера (preview.html)
 - GET /assets/<file> — ассеты веб-превью (bg.png, logo.png, ...)
 - POST /api/demo/toggle-emergency | add-news | delete-news — демо-ручки превью
@@ -80,7 +80,7 @@ def _query_samp_sync(host: str, port: int, timeout: float = 1.8) -> dict[str, An
         data, _ = sock.recvfrom(2048)
         ping_ms = max(1, int((time.perf_counter() - t0) * 1000))
         if len(data) < 11 or data[:4] != b"SAMP":
-            return {"online": False, "players": 0, "max_players": 500, "ping_ms": -1, "hostname": "Aurelian RP"}
+            return {"online": False, "players": 0, "max_players": 500, "ping_ms": -1, "hostname": "Гриша AI"}
         idx = 11
         passworded = data[idx]
         players = struct.unpack_from("<H", data, idx + 1)[0]
@@ -95,10 +95,10 @@ def _query_samp_sync(host: str, port: int, timeout: float = 1.8) -> dict[str, An
             "max_players": int(max_players or 500),
             "ping_ms": ping_ms,
             "passworded": bool(passworded),
-            "hostname": hostname or "Aurelian RolePlay",
+            "hostname": hostname or "Гриша AI",
         }
     except Exception:
-        return {"online": False, "players": 0, "max_players": 500, "ping_ms": -1, "hostname": "Aurelian RolePlay"}
+        return {"online": False, "players": 0, "max_players": 500, "ping_ms": -1, "hostname": "Гриша AI"}
     finally:
         sock.close()
 
@@ -113,7 +113,7 @@ async def query_samp_server() -> dict[str, Any]:
     try:
         data = await asyncio.to_thread(_query_samp_sync, host, port)
     except Exception:
-        data = {"online": False, "players": 0, "max_players": 500, "ping_ms": -1, "hostname": "Aurelian RolePlay"}
+        data = {"online": False, "players": 0, "max_players": 500, "ping_ms": -1, "hostname": "Гриша AI"}
     data["ip"] = host
     data["port"] = port
     _SAMP_CACHE["ts"] = now
@@ -123,14 +123,14 @@ async def query_samp_server() -> dict[str, Any]:
 
 async def get_launcher_settings() -> dict[str, Any]:
     defaults = {
-        "project": "Aurelian RP",
+        "project": "Гриша AI",
         "emergency_update": False,
         "emergency_title": "ТРЕБУЕТСЯ ОБНОВЛЕНИЕ ЛАУНЧЕРА",
-        "emergency_message": "Обновите лаунчер в Телеграмме @AurelianRP",
+        "emergency_message": "Обновите лаунчер в Телеграмме @GrishaaAI",
         "emergency_telegram": config.OFFICIAL_TG_URL,
         "min_version_code": 1,
         "latest_version_name": "2.0",
-        "server_name": "Aurelian RolePlay | Сервер #1",
+        "server_name": "Гриша AI | Сервер #1",
         "server_ip": config.SERVER_HOST,
         "server_port": config.SERVER_PORT,
         "telegram_url": config.OFFICIAL_TG_URL,
@@ -140,7 +140,7 @@ async def get_launcher_settings() -> dict[str, Any]:
         "donate_url": config.OFFICIAL_TG_URL,
         "forum_url": config.OFFICIAL_TG_URL,
         "rules_url": config.OFFICIAL_SITE_URL,
-        "promo_code": "#AURELIAN",
+        "promo_code": "#GRISHA",
         "promo_reward": "Стартовый капитал, VIP-бонус и кристаллы!",
     }
     saved = await kv_get("launcher_settings")
@@ -199,7 +199,7 @@ async def build_launcher_api_payload() -> dict[str, Any]:
         "emergency_title": cfg["emergency_title"],
         "emergency_message": cfg["emergency_message"],
         "emergency_telegram": cfg["emergency_telegram"],
-        # совместимость с оригинальным bot.py / preview.html / AurelianConfig.java:
+        # совместимость с оригинальным bot.py / preview.html / LauncherConfig.java:
         "emergency_url": cfg["emergency_telegram"],
         "min_version_code": int(cfg["min_version_code"]),
         "latest_version_name": str(cfg["latest_version_name"]),
@@ -219,10 +219,10 @@ async def build_launcher_api_payload() -> dict[str, Any]:
         "max_players": int(samp["max_players"]),
         "links": {
             "telegram": cfg["telegram_url"],
-            "telegram_handle": "@AurelianRP",
-            "telegram_tag": "@AurelianRP",
+            "telegram_handle": "@GrishaaAI",
+            "telegram_tag": "@GrishaaAI",
             "vk": cfg["vk_url"],
-            "vk_tag": "@AurelianRP",
+            "vk_tag": "@GrishaaAI",
             "site": cfg["site_url"],
             "website": cfg["site_url"],
             "rules": cfg.get("rules_url", cfg["site_url"]),
@@ -230,7 +230,7 @@ async def build_launcher_api_payload() -> dict[str, Any]:
             "forum": cfg.get("forum_url", cfg["telegram_url"]),
         },
         "telegram_url": cfg["telegram_url"],
-        "telegram_handle": "@AurelianRP",
+        "telegram_handle": "@GrishaaAI",
         "vk_url": cfg["vk_url"],
         "site_url": cfg["site_url"],
         "rules_url": cfg.get("rules_url", cfg["site_url"]),
@@ -285,7 +285,7 @@ async def _render_launcher_menu_text() -> tuple[str, Kb]:
         "🟠 Нет UDP-ответа (в лаунчере покажется статус подключения)"
     )
     text = (
-        "📱 <b>Управление лаунчером Aurelian RP</b>\n\n"
+        "📱 <b>Управление лаунчером Гриши AI</b>\n\n"
         f"• Режим обновления: {em_state}\n"
         f"• Сообщение при блокировке: <i>{esc(cfg['emergency_message'])}</i>\n"
         f"• Кнопка перехода: {esc(cfg['emergency_telegram'])}\n\n"
@@ -330,7 +330,7 @@ async def cb_emergency_toggle(cq: CallbackQuery):
     text, kb = await _render_launcher_menu_text()
     await cq.message.edit_text(text, reply_markup=kb)
     await cq.answer(
-        "🚨 Экстренное обновление ВКЛЮЧЕНО! Все игроки увидят плашку @AurelianRP."
+        "🚨 Экстренное обновление ВКЛЮЧЕНО! Все игроки увидят плашку @GrishaaAI."
         if new_val else
         "✅ Экстренное обновление ВЫКЛЮЧЕНО.",
         show_alert=True,
@@ -343,13 +343,13 @@ async def cb_emergency_msg_prompt(cq: CallbackQuery, state: FSMContext):
         return await cq.answer("⛔ Нет доступа", show_alert=True)
     await state.set_state(LauncherAdminFSM.emergency_text)
     kb = Kb(inline_keyboard=[
-        [Btn(text="🔄 Сбросить на стандартный (@AurelianRP)", callback_data="lnch:emerg:reset")],
+        [Btn(text="🔄 Сбросить на стандартный (@GrishaaAI)", callback_data="lnch:emerg:reset")],
         [Btn(text="◀️ Назад", callback_data="lnch:menu")],
     ])
     await cq.message.edit_text(
         "✏️ <b>Текст экстренного уведомления в лаунчере</b>\n\n"
         "Отправьте новый текст одним сообщением.\n"
-        "По умолчанию: <code>Обновите лаунчер в Телеграмме @AurelianRP</code>",
+        "По умолчанию: <code>Обновите лаунчер в Телеграмме @GrishaaAI</code>",
         reply_markup=kb,
     )
     await cq.answer()
@@ -361,8 +361,8 @@ async def cb_emergency_reset(cq: CallbackQuery, state: FSMContext):
         return await cq.answer("⛔ Нет доступа", show_alert=True)
     await state.clear()
     await save_launcher_settings({
-        "emergency_message": "Обновите лаунчер в Телеграмме @AurelianRP",
-        "emergency_telegram": "https://t.me/AurelianRP",
+        "emergency_message": "Обновите лаунчер в Телеграмме @GrishaaAI",
+        "emergency_telegram": "https://t.me/GrishaaAI",
     })
     text, kb = await _render_launcher_menu_text()
     await cq.message.edit_text(text, reply_markup=kb)
@@ -390,7 +390,7 @@ async def cb_promo_prompt(cq: CallbackQuery, state: FSMContext):
     await cq.message.edit_text(
         "🎁 <b>Промокод на главном экране лаунчера</b>\n\n"
         "Отправьте в формате: <code>#КОД | Описание бонуса</code>\n"
-        "Пример: <code>#AURELIAN | 50 000$ + VIP 3 дня на старте!</code>",
+        "Пример: <code>#GRISHA | 50 000$ + VIP 3 дня на старте!</code>",
         reply_markup=Kb(inline_keyboard=[[Btn(text="◀️ Назад", callback_data="lnch:menu")]]),
     )
     await cq.answer()
@@ -404,7 +404,7 @@ async def msg_promo_save(message: Message, state: FSMContext):
     if "|" in raw:
         code, reward = [x.strip() for x in raw.split("|", 1)]
     else:
-        code, reward = raw.strip(), "Бонус при вводе на сервере и в @AurelianRP"
+        code, reward = raw.strip(), "Бонус при вводе на сервере и в @GrishaaAI"
     await state.clear()
     await save_launcher_settings({"promo_code": code[:32], "promo_reward": reward[:160]})
     text, kb = await _render_launcher_menu_text()
@@ -427,8 +427,8 @@ async def cb_links_view(cq: CallbackQuery, state: FSMContext):
         f"• Правила: <code>{esc(cfg.get('rules_url', ''))}</code>\n"
         f"• SAMP Сервер: <code>{esc(cfg['server_ip'])}:{cfg['server_port']}</code>\n\n"
         "Чтобы изменить, отправьте строку формата:\n"
-        "<code>tg=https://t.me/AurelianRP vk=https://vk.com/AurelianRP site=https://aurelian.layero.app</code>\n"
-        "<code>donate=https://t.me/AurelianRP forum=https://t.me/AurelianRP rules=https://aurelian.layero.app ip=188.127.241.8:7777</code>",
+        "<code>tg=https://t.me/GrishaaAI vk=https://t.me/GrishaaAI site=https://t.me/GrishaaAI</code>\n"
+        "<code>donate=https://t.me/GrishaaAI forum=https://t.me/GrishaaAI rules=https://t.me/GrishaaAI ip=188.127.241.8:7777</code>",
         reply_markup=Kb(inline_keyboard=[[Btn(text="◀️ Назад", callback_data="lnch:menu")]]),
     )
     await cq.answer()
@@ -495,7 +495,7 @@ async def cb_news_list(cq: CallbackQuery):
     if not await _can_manage_launcher(cq.from_user.id):
         return await cq.answer("⛔ Нет доступа", show_alert=True)
     rows = await list_launcher_news(active_only=False)
-    lines = ["📰 <b>Новости лаунчера Aurelian RP</b>\n"]
+    lines = ["📰 <b>Новости лаунчера Гриши AI</b>\n"]
     kb_rows = []
     for n in rows[:12]:
         pin = "📌 " if int(n["pinned"]) else ""
@@ -568,7 +568,7 @@ async def msg_news_summary(message: Message, state: FSMContext):
     data = await state.get_data()
     await state.clear()
     tag = data.get("news_tag", "НОВОСТЬ")
-    title = data.get("news_title", "Новость Aurelian RP")
+    title = data.get("news_title", "Новость Гриши AI")
     dlabel = dt.datetime.now().strftime("%d.%m.%Y")
     await db.conn.execute(
         "INSERT INTO launcher_news(tag, title, summary, date_label, pinned, active, created_at) "
@@ -610,7 +610,7 @@ async def cb_news_delete(cq: CallbackQuery):
     await cb_news_list(cq)
 
 
-# ───────────────────── HTTP API + Веб-портал aurelian.layero.app ─────────────────────
+# ───────────────────── HTTP API + Веб-портал Гриши AI ─────────────────────
 
 def _cors_headers() -> dict[str, str]:
     return {
@@ -632,16 +632,16 @@ async def http_api_server_status(request: web.Request) -> web.Response:
 
 async def http_download_apk(request: web.Request) -> web.StreamResponse:
     candidates = [
-        Path(__file__).parent / "Aurelian_Launcher.apk",
-        Path("/home/user/Aurelian_Launcher.apk"),
+        Path(__file__).parent / "GrishaAI_Launcher.apk",
+        Path("/home/user/GrishaAI_Launcher.apk"),
     ]
     for p in candidates:
         if p.is_file():
             return web.FileResponse(
                 path=p,
-                headers={"Content-Disposition": 'attachment; filename="Aurelian_Launcher.apk"'},
+                headers={"Content-Disposition": 'attachment; filename="GrishaAI_Launcher.apk"'},
             )
-    return web.Response(status=404, text="APK file not placed on server yet. Download via @AurelianRP.")
+    return web.Response(status=404, text="APK file not placed on server yet. Download via @GrishaaAI.")
 
 
 PORTAL_HTML = """<!DOCTYPE html>
@@ -649,7 +649,7 @@ PORTAL_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aurelian RP — Официальный Лаунчер и Сервер</title>
+<title>Гриша AI — Официальный Лаунчер и Сервер</title>
 <style>
   :root {
     --bg:#070B16; --card:#10192D; --card2:#15223C; --gold:#F5B82E; --gold2:#D97706;
@@ -713,54 +713,54 @@ PORTAL_HTML = """<!DOCTYPE html>
     <div class="brand">
       <div class="crest">A</div>
       <div>
-        <h1>AURELIAN RP</h1>
+        <h1>ГРИША AI</h1>
         <span>Official Mobile SAMP Ecosystem</span>
       </div>
     </div>
     <div class="nav-links">
-      <a class="chip" id="topTg" href="https://t.me/AurelianRP" target="_blank">✈️ Telegram @AurelianRP</a>
-      <a class="chip" id="topVk" href="https://vk.com/AurelianRP" target="_blank">💬 VK @AurelianRP</a>
+      <a class="chip" id="topTg" href="https://t.me/GrishaaAI" target="_blank">✈️ Telegram @GrishaaAI</a>
+      <a class="chip" id="topVk" href="https://t.me/GrishaaAI" target="_blank">💬 VK @GrishaaAI</a>
       <a class="chip" href="/api/launcher" target="_blank">⚙️ Live JSON API</a>
     </div>
   </header>
 
   <div class="grid">
     <section class="hero">
-      <div class="badge">👑 AURELIAN LAUNCHER v2.0 • БЕЗ ЧИТ-МОДУЛЕЙ</div>
-      <h2>Играй на Aurelian RolePlay в 120 FPS прямо со смартфона</h2>
-      <p>Полностью обновлённый Android-лаунчер Aurelian RP: автоматическая проверка кэша, прямая синхронизация с Telegram-ботом <b>@AurelianRP</b>, живые новости и полное удаление сторонних чит-лоадеров (CLEO / AML / MonetLoader).</p>
+      <div class="badge">👑 GRISHA AI LAUNCHER v2.0 • БЕЗ ЧИТ-МОДУЛЕЙ</div>
+      <h2>Играй на Гриша AI в 120 FPS прямо со смартфона</h2>
+      <p>Полностью обновлённый Android-лаунчер Гриша AI: автоматическая проверка кэша, прямая синхронизация с Telegram-ботом <b>@GrishaaAI</b>, живые новости и полное удаление сторонних чит-лоадеров (CLEO / AML / MonetLoader).</p>
       <div class="cta-row">
-        <a class="btn-gold" href="/download/Aurelian_Launcher.apk">📲 Скачать Aurelian_Launcher.apk</a>
-        <a class="btn-sec" id="heroTg" href="https://t.me/AurelianRP" target="_blank">Перейти в @AurelianRP</a>
+        <a class="btn-gold" href="/download/GrishaAI_Launcher.apk">📲 Скачать GrishaAI_Launcher.apk</a>
+        <a class="btn-sec" id="heroTg" href="https://t.me/GrishaaAI" target="_blank">Перейти в @GrishaaAI</a>
       </div>
       <div class="features">
         <div class="feat"><b>🛡 Fair-Play Защита</b><span>Удалены libCLEO, libAML, MonetLoader и заблокирован ModLoader.</span></div>
         <div class="feat"><b>⚡ Живое управление из бота</b><span>Новости, промокод и экстренное обновление меняются кнопками в /admin.</span></div>
         <div class="feat"><b>📡 Сервер 188.127.241.8:7777</b><span>Прямой UDP-мониторинг онлайна и пинга в реальном времени.</span></div>
-        <div class="feat"><b>🎁 Промокод <span id="heroPromo">#AURELIAN</span></b><span id="heroPromoDesc">Стартовый капитал, VIP-бонус и кристаллы!</span></div>
+        <div class="feat"><b>🎁 Промокод <span id="heroPromo">#GRISHA</span></b><span id="heroPromoDesc">Стартовый капитал, VIP-бонус и кристаллы!</span></div>
       </div>
     </section>
 
     <aside class="phone">
-      <div class="phone-top"><span>AURELIAN LAUNCHER 2.0</span><span id="simPing">UDP LIVE</span></div>
+      <div class="phone-top"><span>GRISHA AI LAUNCHER 2.0</span><span id="simPing">UDP LIVE</span></div>
       <div class="em-banner" id="emBanner">
         <b id="emTitle">🚨 ТРЕБУЕТСЯ ОБНОВЛЕНИЕ ЛАУНЧЕРА</b>
-        <p id="emMsg">Обновите лаунчер в Телеграмме @AurelianRP</p>
-        <a id="emLink" href="https://t.me/AurelianRP" target="_blank">Обновить в @AurelianRP</a>
+        <p id="emMsg">Обновите лаунчер в Телеграмме @GrishaaAI</p>
+        <a id="emLink" href="https://t.me/GrishaaAI" target="_blank">Обновить в @GrishaaAI</a>
       </div>
 
       <div id="pane-home" class="pane active">
         <div class="srv-card">
           <div class="srv-head">
-            <strong id="srvName" style="font-size:13.5px">Aurelian RolePlay | Сервер #1</strong>
+            <strong id="srvName" style="font-size:13.5px">Гриша AI | Сервер #1</strong>
             <span style="font-size:12px"><i class="dot" id="srvDot"></i><b id="srvOnline">0 / 500</b></span>
           </div>
           <div style="font-size:11.5px;color:var(--muted)">IP: <code id="srvIp">188.127.241.8:7777</code></div>
           <div class="bar"><i id="srvBar"></i></div>
-          <div style="font-size:11.5px;color:var(--gold)" id="promoLine">🎁 Промокод: #AURELIAN</div>
+          <div style="font-size:11.5px;color:var(--gold)" id="promoLine">🎁 Промокод: #GRISHA</div>
         </div>
-        <input class="nick-box" value="Aurelian_Player" placeholder="Имя_Фамилия">
-        <button class="play-btn" id="simPlayBtn" onclick="simLaunch()">▶ ИГРАТЬ НА AURELIAN RP</button>
+        <input class="nick-box" value="Grisha_Player" placeholder="Имя_Фамилия">
+        <button class="play-btn" id="simPlayBtn" onclick="simLaunch()">▶ ИГРАТЬ НА ГРИША AI</button>
       </div>
 
       <div id="pane-news" class="pane"><div id="newsBox"></div></div>
@@ -790,8 +790,8 @@ function swTab(name, el){
 }
 function simLaunch(){
   if(launcherState && launcherState.emergency_update){
-    alert(launcherState.emergency_message || 'Обновите лаунчер в Телеграмме @AurelianRP');
-    window.open(launcherState.emergency_telegram || 'https://t.me/AurelianRP', '_blank');
+    alert(launcherState.emergency_message || 'Обновите лаунчер в Телеграмме @GrishaaAI');
+    window.open(launcherState.emergency_telegram || 'https://t.me/GrishaaAI', '_blank');
     return;
   }
   alert('В Android APK запускается проверка кэша и вход на ' + (launcherState?.server?.ip || '188.127.241.8') + ':' + (launcherState?.server?.port || 7777));
@@ -817,10 +817,10 @@ async function syncLauncher(){
       document.getElementById('emTitle').textContent = '🚨 ' + d.emergency_title;
       document.getElementById('emMsg').textContent = d.emergency_message;
       document.getElementById('emLink').href = d.emergency_telegram;
-      document.getElementById('simPlayBtn').textContent = '🔒 ОБНОВИТЬ В @AurelianRP';
+      document.getElementById('simPlayBtn').textContent = '🔒 ОБНОВИТЬ В @GrishaaAI';
     } else {
       em.style.display = 'none';
-      document.getElementById('simPlayBtn').textContent = '▶ ИГРАТЬ НА AURELIAN RP';
+      document.getElementById('simPlayBtn').textContent = '▶ ИГРАТЬ НА ГРИША AI';
     }
     const nb = document.getElementById('newsBox');
     nb.innerHTML = (d.news || []).map(n =>
@@ -874,7 +874,7 @@ async def http_preview_page(request: web.Request) -> web.Response:
     if _PREVIEW_HTML_PATH.is_file():
         return web.FileResponse(path=_PREVIEW_HTML_PATH, headers={"Cache-Control": "no-store"})
     return web.Response(
-        text="preview.html не найден рядом с ботом. Откройте '/' — официальный портал Aurelian RP.",
+        text="preview.html не найден рядом с ботом. Откройте '/' — официальный портал Гриши AI.",
         status=404,
     )
 
@@ -981,7 +981,7 @@ def sync_launcher_to_github_sync(payload: dict[str, Any]) -> bool:
         headers = {
             "Authorization": f"Bearer {gh['token']}",
             "Accept": "application/vnd.github+json",
-            "User-Agent": "AurelianRP-Bot",
+            "User-Agent": "GrishaAI-Bot",
         }
         sha = None
         try:
@@ -992,7 +992,7 @@ def sync_launcher_to_github_sync(payload: dict[str, Any]) -> bool:
             pass
         raw_bytes = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
         put_payload: dict[str, Any] = {
-            "message": "Aurelian RP Launcher update via Telegram Bot",
+            "message": "Гриша AI Launcher update via Telegram Bot",
             "content": base64.b64encode(raw_bytes).decode("ascii"),
             "branch": branch,
         }
@@ -1024,7 +1024,7 @@ def register_http_routes(app: web.Application) -> None:
     app.router.add_get("/api/launcher", http_api_launcher)
     app.router.add_get("/launcher.json", http_api_launcher)
     app.router.add_get("/api/server-status", http_api_server_status)
-    app.router.add_get("/download/Aurelian_Launcher.apk", http_download_apk)
+    app.router.add_get("/download/GrishaAI_Launcher.apk", http_download_apk)
     # восстановлено из оригинала:
     app.router.add_get("/preview", http_preview_page)
     app.router.add_get("/preview.html", http_preview_page)

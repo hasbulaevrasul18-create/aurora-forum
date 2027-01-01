@@ -34,7 +34,7 @@ async def status_line(user_id: int) -> str:
     until = await vip_until(user_id)
     if until <= int(time.time()):
         return "💎 VIP: <b>не активен</b>"
-    return f"💎 <b>AURELIAN VIP</b> активен до <b>{fmt_dt(until)} МСК</b>"
+    return f"💎 <b>ГРИША AI VIP</b> активен до <b>{fmt_dt(until)} МСК</b>"
 
 
 async def perks_text(user_id: int) -> str:
@@ -44,7 +44,7 @@ async def perks_text(user_id: int) -> str:
     else:
         status = "<b>Не активен</b>"
     return (
-        f"💎 <b>AURELIAN VIP</b>\n{status}\n\n"
+        f"💎 <b>ГРИША AI VIP</b>\n{status}\n\n"
         f"💰 +{config.VIP_INCOME_BONUS_PCT}% к заработку на работе, бизнесах, ежедневных бонусах, сундуках, рыбалке и шахте\n"
         f"⭐ +{config.VIP_XP_BONUS_PCT}% к получаемому XP\n"
         f"🏷 −{config.VIP_SHOP_DISCOUNT_PCT}% на игровые покупки домов, машин и бизнесов\n"

@@ -1,4 +1,4 @@
-# 🚀 Aurelian RP Bot v18 — деплой на Render
+# 🚀 Гриша AI v18 — деплой на Render
 
 Короткая инструкция «с нуля до работающего бота». Проект уже подготовлен под Render:
 в `render.yaml` прописаны build/start-команды, `/health`, `PYTHON_VERSION=3.11.11`,
@@ -21,12 +21,12 @@
 Как залить проект в GitHub (если репозитория ещё нет):
 
 ```bash
-cd Aurelian_Bot_v17_fixed
+cd /home/user/Aurelian_Bot_v17_fixed
 git init
 git add .
-git commit -m "Aurelian v18 chat center"
+git commit -m "Гриши AI v18 chat center"
 git branch -M main
-git remote add origin https://github.com/ТВОЙ_ЛОГИН/aurelian-bot.git
+git remote add origin https://github.com/hasbulaevrasul18-create/aurora-forum.git
 git push -u origin main
 ```
 
@@ -36,7 +36,7 @@ git push -u origin main
 
 1. Render → **New +** → **Blueprint**.
 2. Выбрать свой репозиторий → **Connect**.
-3. Render сам прочитает `render.yaml` и покажет сервис `aurelian-bot`.
+3. Render сам прочитает `render.yaml` и покажет сервис `grisha-ai`.
 4. Ввести значения для полей со `sync: false`:
    `BOT_TOKEN`, `OWNER_ID`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`.
 5. **Apply** → ждать сборку ≈2–4 минуты.
@@ -46,7 +46,7 @@ git push -u origin main
 **A) Залить проект в GitHub одной командой**
 
 ```bash
-bash deploy/push_to_github.sh https://github.com/ЛОГИН/aurelian-bot.git
+bash deploy/push_to_github.sh https://github.com/hasbulaevrasul18-create/aurora-forum.git
 ```
 Скрипт сам делает `git init` / коммит / `remote add` / `push`, гарантированно не
 коммитит `.env`. Если в репозитории уже есть файлы — третий аргумент `--force`.
@@ -55,7 +55,7 @@ bash deploy/push_to_github.sh https://github.com/ЛОГИН/aurelian-bot.git
 
 ```bash
 export RENDER_API_KEY=rnd_xxxxxxxx      # Render → Account Settings → API Keys
-python deploy/render_api_setup.py --repo https://github.com/ЛОГИН/aurelian-bot.git --plan starter --region frankfurt
+python deploy/render_api_setup.py --repo https://github.com/hasbulaevrasul18-create/aurora-forum.git --plan starter --region frankfurt
 ```
 
 - секреты берутся из локального `.env` — **никуда не пересылаются**;
@@ -78,7 +78,7 @@ Render → **New +** → **Web Service** → репозиторий → и за�
 
 | Поле | Значение |
 |---|---|
-| Name | `aurelian-bot` |
+| Name | `grisha-ai` |
 | Region | **Frankfurt** |
 | Runtime | **Python 3** |
 | Build Command | `pip install -r requirements.txt` |
@@ -129,7 +129,7 @@ Polling проще и работает всегда. Webhook имеет смыс
 | Ключ | Значение |
 |---|---|
 | `USE_POLLING` | `0` |
-| `WEBHOOK_URL` | `https://aurelian-bot.onrender.com` — точный адрес сервиса из Render, **https**, без слэша на конце |
+| `WEBHOOK_URL` | `https://aurelian56.onrender.com` — точный адрес сервиса из Render, **https**, без слэша на конце |
 | `WEBHOOK_PATH` | `/telegram/webhook` (по умолчанию) |
 | `WEBHOOK_SECRET` | любая случайная строка (необязательно, но полезно) |
 
@@ -164,7 +164,7 @@ Polling проще и работает всегда. Webhook имеет смыс
 1. **Logs** в Render — должны появиться строки:
    ```
    Порт 8080 открыт — Layero видит приложение
-   HTTP-сервер Aurelian RP (Портал + API лаунчера) запущен на порту 8080
+   HTTP-сервер Гриша AI (Портал + API лаунчера) запущен на порту 8080
    🛰 Реестр чатов v18 запущен / 🛡 Защита v18 готова
    Start polling
    ```

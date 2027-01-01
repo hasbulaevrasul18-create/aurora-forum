@@ -1,4 +1,4 @@
-"""Aurelian RP — автономный веб-сервер Портала + Launcher API.
+"""Гриша AI — автономный веб-сервер Портала + Launcher API.
 
 Поднимает ТОЛЬКО HTTP-часть бота (без Telegram long polling), поэтому его можно
 запускать как отдельный процесс/предпросмотр:
@@ -6,10 +6,10 @@
     python portal_server.py            # слушает 0.0.0.0:${PORT:-8080}
 
 Маршруты (те же, что и во встроенном сервере `main.py`):
-- GET /                          — официальный веб-портал Aurelian RP + превью лаунчера
-- GET /api/launcher, /launcher.json — живой конфиг для Aurelian_Launcher.apk
+- GET /                          — официальный веб-портал Гриши AI + превью лаунчера
+- GET /api/launcher, /launcher.json — живой конфиг для GrishaAI_Launcher.apk
 - GET /api/server-status         — UDP-статус SAMP-сервера 188.127.241.8:7777
-- GET /download/Aurelian_Launcher.apk — скачивание актуального APK
+- GET /download/GrishaAI_Launcher.apk — скачивание актуального APK
 - GET /health, /healthz          —проверка живости живости
 
 Если задан BOT_TOKEN и aiogram/Telegram доступны — сервер всё равно НЕ запускает
@@ -68,7 +68,7 @@ async def main() -> None:
     port = int(os.getenv("PORT", "8080"))
     site = web.TCPSite(runner, "0.0.0.0", port)
     await site.start()
-    log.info("Aurelian RP Portal + Launcher API слушает http://0.0.0.0:%s", port)
+    log.info("Гриша AI Portal + Launcher API слушает http://0.0.0.0:%s", port)
     try:
         await asyncio.Event().wait()  # работаем вечно
     finally:

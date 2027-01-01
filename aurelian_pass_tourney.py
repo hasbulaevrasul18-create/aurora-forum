@@ -62,11 +62,11 @@ def default_pass_reward(level_num: int, branch: str) -> dict[str, Any]:
         if is_v:
             rew["vip_days"] = 3 if lv < 100 else 7
     if lv == 50:
-        rew["title"] = "⚔️ Гвардеец Сезона" if not is_v else "👑 Аристократ Aurelian"
+        rew["title"] = "⚔️ Гвардеец Сезона" if not is_v else "👑 Аристократ Гриши AI"
     if lv == 100:
         rew["coins"] = 100_000 if not is_v else 250_000
         rew["gems"] = 100 if not is_v else 300
-        rew["title"] = "🌟 Покоритель 100 Уровня" if not is_v else "🏛 Император Сезона Aurelian"
+        rew["title"] = "🌟 Покоритель 100 Уровня" if not is_v else "🏛 Император Сезона Гриши AI"
     return rew
 
 
@@ -151,7 +151,7 @@ async def claim_season_pass_level(user_id: int, level_num: int, branch: str) -> 
     if lv > cur_lvl:
         return False, f"Этот уровень ещё не открыт (ваш уровень пропуска: {cur_lvl}/100)!"
     if branch == "vip" and not await is_vip(uid):
-        return False, "Для получения наград элитной ветки нужен активный статус Aurelian VIP!"
+        return False, "Для получения наград элитной ветки нужен активный статус Гриша AI VIP!"
 
     rew = await get_pass_reward(lv, branch)
     summary = format_pass_reward(rew)
@@ -236,13 +236,13 @@ QUEST_CATALOG: dict[str, list[dict[str, Any]]] = {
     "season": [
         {"key": "s_empire_3", "title": "Построить сеть из 3 бизнесов", "metric": "biz_count", "target": 3, "coins": 45000, "pass_xp": 2000},
         {"key": "s_house_own", "title": "Приобрести собственную резиденцию", "metric": "house_count", "target": 1, "coins": 30000, "pass_xp": 1500},
-        {"key": "s_clan_join", "title": "Состоять в клане Aurelian", "metric": "in_clan", "target": 1, "coins": 25000, "pass_xp": 1500},
+        {"key": "s_clan_join", "title": "Состоять в клане Гриши AI", "metric": "in_clan", "target": 1, "coins": 25000, "pass_xp": 1500},
     ],
 }
 
 ACHIEVEMENTS_V2: tuple[dict[str, Any], ...] = (
     {"key": "ach_rich_50k", "cat": "💰 Капитал", "title": "Первые 50 000 🪙", "metric": "coins", "target": 50000, "coins": 5000, "gems": 10, "title_unlock": "💼 Инвестор"},
-    {"key": "ach_rich_1m", "cat": "💰 Капитал", "title": "Миллионер Aurelian", "metric": "coins", "target": 1000000, "coins": 50000, "gems": 50, "title_unlock": "💎 Миллионер"},
+    {"key": "ach_rich_1m", "cat": "💰 Капитал", "title": "Миллионер Гриши AI", "metric": "coins", "target": 1000000, "coins": 50000, "gems": 50, "title_unlock": "💎 Миллионер"},
     {"key": "ach_biz_1", "cat": "🏢 Империя", "title": "Предприниматель (1 бизнес)", "metric": "biz_count", "target": 1, "coins": 4000, "gems": 5, "title_unlock": ""},
     {"key": "ach_biz_3", "cat": "🏢 Империя", "title": "Холдинг (3 бизнеса)", "metric": "biz_count", "target": 3, "coins": 20000, "gems": 25, "title_unlock": "🏢 Магнат"},
     {"key": "ach_house_1", "cat": "🏡 Недвижимость", "title": "Домовладелец", "metric": "house_count", "target": 1, "coins": 7500, "gems": 10, "title_unlock": "🏡 Резидент"},
@@ -250,7 +250,7 @@ ACHIEVEMENTS_V2: tuple[dict[str, Any], ...] = (
     {"key": "ach_case_10", "cat": "📦 Кейсы", "title": "Охотник за удачей (10 кейсов)", "metric": "cases_opened", "target": 10, "coins": 8000, "gems": 15, "title_unlock": "🍀 Везунчик"},
     {"key": "ach_clan_1", "cat": "👑 Кланы", "title": "Братство Синдиката", "metric": "in_clan", "target": 1, "coins": 6000, "gems": 10, "title_unlock": "⚔️ Синдикат"},
     {"key": "ach_rep_5", "cat": "⭐️ Репутация", "title": "Уважаемый житель (5 репутации)", "metric": "rep", "target": 5, "coins": 10000, "gems": 20, "title_unlock": "🌟 Авторитет"},
-    {"key": "ach_lvl_10", "cat": "📈 Прогресс", "title": "Ветеран штата (10 уровень)", "metric": "level", "target": 10, "coins": 15000, "gems": 30, "title_unlock": "🛡 Ветеран Aurelian"},
+    {"key": "ach_lvl_10", "cat": "📈 Прогресс", "title": "Ветеран штата (10 уровень)", "metric": "level", "target": 10, "coins": 15000, "gems": 30, "title_unlock": "🛡 Ветеран Гриши AI"},
 )
 
 
@@ -383,7 +383,7 @@ async def _render_pass_page(uid: int, page: int = 1) -> tuple[str, Kb]:
     end_lv = page * 10
 
     lines = [
-        f"🌟 <b>Season Pass Aurelian #{sid} (Уровни {start_lv}–{end_lv} из 100)</b>",
+        f"🌟 <b>Season Pass Гриши AI #{sid} (Уровни {start_lv}–{end_lv} из 100)</b>",
         f"📈 Ваш уровень пропуска: <b>{cur_lvl} / 100</b> ({fmt_num(pxp)} XP, шаг {step} XP)",
         f"👑 Элитная ветка VIP: <b>{'АКТИВНА ✅' if vip_on else 'заблокирована 🔒 (/vip)'}</b>\n",
     ]
@@ -495,7 +495,7 @@ async def cb_sp2_quests(cq: CallbackQuery, toast: str | None = None):
         claimed_map = {str(r["quest_key"]): int(r["claimed"]) == 1 for r in await cur.fetchall()}
 
     scope_titles = {"daily": "☀️ Ежедневные", "weekly": "📅 Еженедельные", "season": "🌟 Сезонные"}
-    lines = [f"📋 <b>{scope_titles[scope]} квесты Aurelian RP</b>\n"]
+    lines = [f"📋 <b>{scope_titles[scope]} квесты Гриша AI</b>\n"]
     rows: list[list[Btn]] = [[
         Btn(text=("• " if scope == "daily" else "") + "День", callback_data="sp2:quests:daily"),
         Btn(text=("• " if scope == "weekly" else "") + "Неделя", callback_data="sp2:quests:weekly"),
@@ -542,7 +542,7 @@ async def cb_sp2_achievements(cq: CallbackQuery):
     active_title = trow["title_label"] if trow and trow["title_label"] else "Не выбран"
 
     lines = [
-        "🏅 <b>Достижения, Титулы и Репутация Aurelian</b>",
+        "🏅 <b>Достижения, Титулы и Репутация Гриши AI</b>",
         f"🎖 Активный титул: <b>{esc(active_title)}</b> | ⭐️ Репутация: <b>{metrics['rep']}</b>\n",
     ]
     if unlocked_now:
@@ -627,7 +627,7 @@ async def create_bracket_tournament(
     now = int(time.time())
     cur = await db.conn.execute(
         "INSERT INTO bracket_tournaments(title, discipline, max_players, entry_fee, prize_pool, sponsor_bonus, status, created_by, created_at) "
-        "VALUES(?, 'Арена Aurelian', ?, ?, ?, ?, 'open', ?, ?)",
+        "VALUES(?, 'Арена Гриши AI', ?, ?, ?, ?, 'open', ?, ?)",
         (title[:80], mp, max(0, int(entry_fee)), max(0, int(sponsor_bonus)), max(0, int(sponsor_bonus)), int(creator_id), now),
     )
     await db.conn.commit()
@@ -842,7 +842,7 @@ async def _finalize_bracket_prizes(tourney_id: int, winner_id: int, runner_up_id
                 (p1_prize, int(winner_id)),
             )
             await conn.execute(
-                "INSERT OR IGNORE INTO player_titles(user_id, title_key, title_label, unlocked_at) VALUES(?, 'arena_champ', '🏆 Чемпион Арены Aurelian', ?)",
+                "INSERT OR IGNORE INTO player_titles(user_id, title_key, title_label, unlocked_at) VALUES(?, 'arena_champ', '🏆 Чемпион Арены Гриши AI', ?)",
                 (int(winner_id), now),
             )
 
@@ -944,13 +944,13 @@ async def _render_brackets_home(uid: int) -> tuple[str, Kb]:
     async with db.conn.execute("SELECT * FROM bracket_tournaments ORDER BY id DESC LIMIT 6") as cur:
         rows = await cur.fetchall()
     if not rows:
-        # Автоматически создаём открытый демонстрационный турнир Aurelian Cup, если таблица пуста!
-        await create_bracket_tournament(config.OWNER_ID or 0, "Кубок Империи Aurelian #1", max_players=8, entry_fee=500, sponsor_bonus=10000)
+        # Автоматически создаём открытый демонстрационный турнир Гриши AI Cup, если таблица пуста!
+        await create_bracket_tournament(config.OWNER_ID or 0, "Кубок Империи Гриши AI #1", max_players=8, entry_fee=500, sponsor_bonus=10000)
         async with db.conn.execute("SELECT * FROM bracket_tournaments ORDER BY id DESC LIMIT 6") as cur:
             rows = await cur.fetchall()
 
     lines = [
-        "🏆 <b>Турнирная Арена и События Aurelian RP</b>\n",
+        "🏆 <b>Турнирная Арена и События Гриши AI</b>\n",
         "Полноценная олимпийская сетка (1/4 → 1/2 → Финал), автоматическая выплата призового фонда и личный ELO-рейтинг!\n",
     ]
     kb_rows: list[list[Btn]] = []
@@ -1000,7 +1000,7 @@ async def cb_br2_create(cq: CallbackQuery, state: FSMContext):
         "🏆 <b>Создание турнирной сетки</b>\n\n"
         "Отправьте параметры одной строкой:\n"
         "<code>Название | Макс_игроков(4/8/16) | Взнос | Бонус_в_банк</code>\n"
-        "Пример: <code>Вечерний Кубок Aurelian | 8 | 1000 | 15000</code>",
+        "Пример: <code>Вечерний Кубок Гриши AI | 8 | 1000 | 15000</code>",
         Kb(inline_keyboard=[[Btn(text="◀️ Отмена", callback_data="br2:home")]]),
     )
     await cq.answer()
@@ -1009,7 +1009,7 @@ async def cb_br2_create(cq: CallbackQuery, state: FSMContext):
 @router.message(BracketCreateFSM.title_and_fee)
 async def msg_br2_create(message: Message, state: FSMContext):
     parts = [x.strip() for x in (message.text or "").split("|")]
-    title = parts[0] if parts and parts[0] else "Кубок Aurelian"
+    title = parts[0] if parts and parts[0] else "Кубок Гриши AI"
     mp = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 8
     fee = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 500
     bonus = int(parts[3]) if len(parts) > 3 and parts[3].isdigit() else 10000
@@ -1127,7 +1127,7 @@ async def cb_br2_rating(cq: CallbackQuery):
         "LEFT JOIN users u ON u.user_id=r.user_id ORDER BY r.elo DESC, r.tournaments_won DESC LIMIT 15"
     ) as cur:
         rows = await cur.fetchall()
-    lines = ["🥇 <b>Мировой турнирный рейтинг Aurelian RP</b>\n"]
+    lines = ["🥇 <b>Мировой турнирный рейтинг Гриши AI</b>\n"]
     if not rows:
         lines.append("Матчей в турнирной сетке пока не сыграно.")
     for i, r in enumerate(rows, 1):
@@ -1164,11 +1164,11 @@ async def cb_br2_events(cq: CallbackQuery, toast: str | None = None):
     async with db.conn.execute("SELECT * FROM game_events WHERE status='active' AND ends_at>? ORDER BY id DESC", (now,)) as cur:
         evs = await cur.fetchall()
     if not evs:
-        # Гарантируем активное сезонное событие Империи Aurelian
+        # Гарантируем активное сезонное событие Империи Гриши AI
         await db.conn.execute(
             "INSERT INTO game_events(code, title, kind, description, target, reward_coins, reward_xp, starts_at, ends_at, status, created_by) "
             "VALUES(?, ?, 'seasonal', ?, 5, 25000, 300, ?, ?, 'active', 0)",
-            (f"aurelian_fest_{now}", "🎉 Золотая Лихорадка Aurelian", "Внесите 5 вкладов активности и получите 25 000 🪙 + 300 XP!", now, now + 14 * 86400),
+            (f"aurelian_fest_{now}", "🎉 Золотая Лихорадка Гриши AI", "Внесите 5 вкладов активности и получите 25 000 🪙 + 300 XP!", now, now + 14 * 86400),
         )
         await db.conn.commit()
         async with db.conn.execute("SELECT * FROM game_events WHERE status='active' AND ends_at>? ORDER BY id DESC", (now,)) as cur:

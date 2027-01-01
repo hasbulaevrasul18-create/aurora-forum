@@ -147,7 +147,7 @@ async def cmd_snapshot(message: Message, bot: Bot):
     try:
         await bot.send_document(
             message.chat.id,
-            BufferedInputFile(raw, filename=f"aurelian_snapshot_{ck.now()}.json"),
+            BufferedInputFile(raw, filename=f"grisha_snapshot_{ck.now()}.json"),
             caption=f"📸 Снимок базы\nтаблиц: {info['tables']}, строк: {info['rows']}, "
                     f"{info['size'] / 1024:.0f} КБ",
         )
@@ -178,7 +178,7 @@ async def snapshot_loop(bot: Bot) -> None:
             raw, info = await make_snapshot()
             await bot.send_document(
                 config.OWNER_ID,
-                BufferedInputFile(raw, filename=f"aurelian_auto_{ck.now()}.json"),
+                BufferedInputFile(raw, filename=f"grisha_auto_{ck.now()}.json"),
                 caption=f"📸 Авто-снимок: таблиц {info['tables']}, строк {info['rows']}",
                 disable_notification=True,
             )

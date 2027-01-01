@@ -1,6 +1,6 @@
 # Гриша AI — шпаргалка (v27)
 
-Бот: **@ebalgrishy_bot** · прод: https://aurelian56.onrender.com · коммит `v24` (см. историю)
+Бот: **@GrishaAI_robot** · прод: https://aurelian56.onrender.com · коммит `v24` (см. историю)
 
 ## Как заставить его говорить
 

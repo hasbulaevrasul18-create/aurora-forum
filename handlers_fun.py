@@ -36,7 +36,7 @@ GAMES_HELP = (
     "/transfer 100 — перевод монет (ответом, @ником или по ID; «руб» — рубли с баланса)\n"
     "/rich — топ богачей\n"
     "/business — 🏙 бизнесы, дома и машины\n"    "/work taxi — 💼 работа и зарплата\n"
-    "/vip — 👑 AURELIAN VIP: +25% к заработку, +10% XP, скидки и ежедневный бонус\n"
+    "/vip — 👑 ГРИША AI VIP: +25% к заработку, +10% XP, скидки и ежедневный бонус\n"
     "/crime — 🕶 рискованное дело\n"
     "/rob — 🥷 ограбить игрока (ответом)\n"
     "/race — 🏎 гонка (ответом)\n"
@@ -207,7 +207,7 @@ async def cmd_me(m: Message):
     if role:
         lines.append(f"🎭 Роль: <b>{esc(role)}</b>")
     if await is_vip(tu.id):
-        lines.append("👑 <b>AURELIAN VIP</b>")
+        lines.append("👑 <b>ГРИША AI VIP</b>")
     lines += [
         f"🏅 Звание: {rank_of(st['msgs'])}",
         f"💬 Сообщений: <b>{fmt_num(st['msgs'])}</b> (сегодня: {st['day_msgs'] if st['day'] == today_str() else 0}) • #{rank_pos} в чате",

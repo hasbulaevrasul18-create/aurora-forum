@@ -213,5 +213,5 @@ def install(database=None) -> bool:
 
 
 def stats() -> dict[str, Any]:
-    """Диагностика для /aurelian_health."""
+    """Диагностика бота."""
     return {"safe_users": bool(_ORIGINAL_CREATE_USER is not None), "module": "db_fix_v18"}

@@ -275,7 +275,7 @@ async def cb_sign(cq: CallbackQuery, state: FSMContext):
     chat_id = int(cq.data.split(":")[2])
     await state.set_state(ChnFSM.sign)
     await state.update_data(chat_id=chat_id)
-    await ck.safe_edit(cq.message, "✍️ Пришли текст подписи (например «— команда Aurelian RP»).\n"
+    await ck.safe_edit(cq.message, "✍️ Пришли текст подписи (например «— команда Гриши AI»).\n"
                                    "Пустое сообщение или «-» уберёт подпись.",
                        Kb(inline_keyboard=[[Btn(text="◀️ Назад", callback_data=f"chn:open:{chat_id}")]]))
     await ck.safe_answer(cq)
@@ -321,7 +321,7 @@ async def cb_btnadd(cq: CallbackQuery, state: FSMContext):
     chat_id = int(cq.data.split(":")[2])
     await state.set_state(ChnFSM.content)
     await state.update_data(chat_id=chat_id, waiting="button")
-    await ck.safe_edit(cq.message, "🔘 Пришли кнопку строкой:\n<code>Открыть сайт | https://aurelian.layero.app</code>",
+    await ck.safe_edit(cq.message, "🔘 Пришли кнопку строкой:\n<code>Открыть сайт | https://t.me/GrishaaAI</code>",
                        Kb(inline_keyboard=[[Btn(text="◀️ Назад", callback_data=f"chn:btn:{chat_id}")]]))
     await ck.safe_answer(cq)
 

@@ -334,7 +334,7 @@ async def cmd_tasks(m:Message):
 async def cmd_season(m:Message):
     cur=await db.conn.execute("SELECT points FROM season_points WHERE user_id=?",(m.from_user.id,)); r=await cur.fetchone(); pts=r[0] if r else 0
     lvl=pts//100+1
-    return await send_media(m, "events", f"🌟 <b>Сезон Aurelian</b>\n\nОчки: <b>{pts}</b>\nУровень сезона: <b>{lvl}</b>\n\nРабота, преступления, гонки и задания дают сезонные очки.")
+    return await send_media(m, "events", f"🌟 <b>Сезон Гриши AI</b>\n\nОчки: <b>{pts}</b>\nУровень сезона: <b>{lvl}</b>\n\nРабота, преступления, гонки и задания дают сезонные очки.")
 
 
 @router.callback_query(F.data=="world:tasks")

@@ -10,10 +10,10 @@ def main_menu_kb(user_id: int):
          InlineKeyboardButton(text="💳 Баланс", callback_data="menu:wallet")],
         [InlineKeyboardButton(text="🏙 Империя и Бизнес", callback_data="eco2:home"),
          InlineKeyboardButton(text="🏪 Маркетплейс", callback_data="mkt2:home")],
-        [InlineKeyboardButton(text="👑 AURELIAN VIP и Наборы", callback_data="don2:home")],
+        [InlineKeyboardButton(text="👑 ГРИША AI VIP и Наборы", callback_data="don2:home")],
         [InlineKeyboardButton(text="💎 Донат", callback_data="menu:donate"),
          InlineKeyboardButton(text="📝 Подать заявку", callback_data="app:menu")],
-        [InlineKeyboardButton(text="📦 Кейсы Aurelian", callback_data="cs2:cat:all"),
+        [InlineKeyboardButton(text="📦 Кейсы Гриши AI", callback_data="cs2:cat:all"),
          InlineKeyboardButton(text="🌟 Season Pass 100", callback_data="sp2:page:1")],
         [InlineKeyboardButton(text="👑 Кланы и Войны", callback_data="cl5:home"),
          InlineKeyboardButton(text="🏆 Турниры и События", callback_data="br2:home")],
@@ -27,14 +27,11 @@ def main_menu_kb(user_id: int):
          InlineKeyboardButton(text="ℹ️ Помощь", callback_data="menu:help")],
         [InlineKeyboardButton(text="🎮 Сменить ник", callback_data="menu:nick"),
          InlineKeyboardButton(text="🚨 Жалоба на админа", callback_data="cmp:menu")],
-        [InlineKeyboardButton(text="📱 Лаунчер Aurelian", url=config.OFFICIAL_SITE_URL),
-         InlineKeyboardButton(text="✈️ TG @AurelianRP", url=config.OFFICIAL_TG_URL)],
         [InlineKeyboardButton(text=f"📢 Канал Гриши AI {config.GRISHA_CHANNEL_TAG}",
-                              url=config.GRISHA_CHANNEL_URL),
-         InlineKeyboardButton(text="💬 VK", url=config.OFFICIAL_VK_URL)],
+                              url=config.GRISHA_CHANNEL_URL)],
     ]
     if user_id == config.OWNER_ID:
-        rows.append([InlineKeyboardButton(text="🎛 Центр управления Aurelian", callback_data="hub:home")])
+        rows.append([InlineKeyboardButton(text="🎛 Центр управления Гриши AI", callback_data="hub:home")])
         rows.append([InlineKeyboardButton(text="📱 Управление Лаунчером", callback_data="lnch:menu"),
                      InlineKeyboardButton(text="🛠 Админ-панель", callback_data="admin:panel")])
         rows.append([InlineKeyboardButton(text="🧭 Расширенный центр", callback_data="ac:home")])
@@ -97,8 +94,8 @@ def admin_panel_kb(open_tickets: int = 0, new_apps: int = 0, complaints: int = 0
     abadge = f" ({new_apps})" if new_apps else ""
     cbadge = f" ({complaints})" if complaints else ""
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="🎛 Единый Центр Управления Aurelian", callback_data="hub:home")],
-        [InlineKeyboardButton(text="📱 Лаунчер Aurelian (Обновление / Новости)", callback_data="lnch:menu")],
+        [InlineKeyboardButton(text="🎛 Единый Центр Управления Гриши AI", callback_data="hub:home")],
+        [InlineKeyboardButton(text="📱 Лаунчер Гриши AI (Обновление / Новости)", callback_data="lnch:menu")],
         [InlineKeyboardButton(text="💾 Бэкап и Восстановление", callback_data="hub:backup"),
          InlineKeyboardButton(text="☁️ Turso / Миграция", callback_data="hub:turso")],
         [InlineKeyboardButton(text=f"📝 Заявки{abadge}", callback_data="apps:panel"),
@@ -125,7 +122,7 @@ def admin_panel_kb(open_tickets: int = 0, new_apps: int = 0, complaints: int = 0
         [InlineKeyboardButton(text="💰 Начислить себе", callback_data="admin:selfgive")],
         [InlineKeyboardButton(text="🪙 Выдать монеты для игр", callback_data="admin:coins")],
         [InlineKeyboardButton(text="🎁 Выдать XP / уровни / кейсы / имущество", callback_data="admin:rewards")],
-        [InlineKeyboardButton(text="🛠 Финальные системы Aurelian", callback_data="admin:final")],
+        [InlineKeyboardButton(text="🛠 Финальные системы Гриши AI", callback_data="admin:final")],
         [InlineKeyboardButton(text="🧭 Расширенный центр управления", callback_data="ac:home")],
         [InlineKeyboardButton(text="🏷 Скидка / Акции 🔥", callback_data="sale:menu")],
         [InlineKeyboardButton(text="🍀 Удача в играх", callback_data="luck:menu")],

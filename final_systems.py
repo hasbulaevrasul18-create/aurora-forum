@@ -46,9 +46,9 @@ async def init_final_systems():
         ('house','economy','🏚 Эконом-дом','economy',50000,35000,1,'{}'),('house','standard','🏠 Стандартный дом','standard',150000,100000,1,'{}'),
         ('house','comfort','🏡 Комфортный дом','comfort',400000,280000,1,'{}'),('house','premium','🏘 Премиум-дом','premium',1000000,700000,1,'{}'),
         ('house','luxury','🏰 Luxury Mansion','luxury',5000000,3500000,1,'{}'),('house','elite','💎 Elite Residence','elite',15000000,10500000,1,'{}'),
-        ('car','economy','🚗 Aurelian Compact','economy',120000,80000,1,'{"speed":120}'),('car','suv','🚙 Aurelian SUV','suv',450000,300000,1,'{"speed":170}'),
-        ('car','sport','🏎 Aurelian Sport','sport',1500000,1050000,1,'{"speed":240}'),('car','super','🏁 Aurelian Super','super',6000000,4200000,1,'{"speed":320}'),
-        ('car','luxury','👑 Aurelian Luxury','luxury',12000000,8400000,1,'{"speed":280}'),('car','moto','🏍 Aurelian Bike','moto',300000,210000,1,'{"speed":190}'),
+        ('car','economy','🚗 Grisha Compact','economy',120000,80000,1,'{"speed":120}'),('car','suv','🚙 Grisha SUV','suv',450000,300000,1,'{"speed":170}'),
+        ('car','sport','🏎 Grisha Sport','sport',1500000,1050000,1,'{"speed":240}'),('car','super','🏁 Grisha Super','super',6000000,4200000,1,'{"speed":320}'),
+        ('car','luxury','👑 Grisha Luxury','luxury',12000000,8400000,1,'{"speed":280}'),('car','moto','🏍 Grisha Bike','moto',300000,210000,1,'{"speed":190}'),
         ('business','kiosk','🛒 Киоск','economy',100000,70000,1,'{"income":5000}'),('business','shop','🏪 Магазин','shop',500000,350000,1,'{"income":18000}'),
         ('business','supermarket','🛍 Супермаркет','super',2500000,1750000,1,'{"income":70000}'),('business','cafe','☕ Кафе','food',900000,630000,1,'{"income":30000}'),
         ('business','restaurant','🍽 Ресторан','food',3000000,2100000,1,'{"income":100000}'),('business','carwash','🚿 Автомойка','auto',700000,490000,1,'{"income":24000}'),
@@ -521,7 +521,7 @@ async def claninfo(m:Message):
 @router.callback_query(F.data=='admin:final')
 async def admin_final(cq:CallbackQuery):
     if cq.from_user.id!=config.OWNER_ID: return
-    await cq.message.edit_text('🛠 <b>AURELIAN — управление системами</b>\n\nВыбери категорию:',reply_markup=kb([
+    await cq.message.edit_text('🛠 <b>ГРИША AI — управление системами</b>\n\nВыбери категорию:',reply_markup=kb([
         [InlineKeyboardButton(text='💰 Экономика',callback_data='adminfinal:economy'),InlineKeyboardButton(text='🎁 Выдача',callback_data='adminfinal:give')],
         [InlineKeyboardButton(text='🏠 Недвижимость',callback_data='adminfinal:houses'),InlineKeyboardButton(text='🚗 Машины',callback_data='adminfinal:cars')],
         [InlineKeyboardButton(text='🏢 Бизнесы',callback_data='adminfinal:business'),InlineKeyboardButton(text='👑 Кланы',callback_data='adminfinal:clans')],

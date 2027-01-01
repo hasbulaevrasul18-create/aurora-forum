@@ -1,4 +1,4 @@
-"""Раздел 8: Единый Inline Центр Управления всеми системами Aurelian Bot (/hub, /adminplus).
+"""Раздел 8: Единый Inline Центр Управления всеми системами Гриша AI (/hub, /adminplus).
 
 Включает:
 - Управление Android-лаунчером (экстренное обновление, новости, промокод, ссылки)
@@ -108,7 +108,7 @@ def _list_backup_files() -> list[Path]:
 
 def _hub_home_kb() -> Kb:
     return Kb(inline_keyboard=[
-        [Btn(text="📱 Лаунчер Aurelian (Обновление / Новости)", callback_data="lnch:menu")],
+        [Btn(text="📱 Лаунчер Гриши AI (Обновление / Новости)", callback_data="lnch:menu")],
         [
             Btn(text="💰 Экономика и Маркет", callback_data="hub:eco"),
             Btn(text="👑 VIP, Донат и Выдача", callback_data="hub:vip"),
@@ -139,7 +139,7 @@ async def _hub_home_text() -> str:
     async with db.conn.execute("SELECT COUNT(*) FROM clans") as c:
         clcnt = int((await c.fetchone())[0])
     return (
-        "🎛 <b>Единый Центр Управления Aurelian RP</b>\n\n"
+        "🎛 <b>Единый Центр Управления Гриши AI</b>\n\n"
         f"• Активный движок БД: <b>{esc(backend)}</b>\n"
         f"• Игроков в базе: <b>{fmt_num(ucnt)}</b> | Сумма монет: <b>{fmt_num(csum)} 🪙</b>\n"
         f"• Активных кланов: <b>{clcnt}</b>\n\n"
@@ -735,7 +735,7 @@ async def cb_hub_bcast(cq: CallbackQuery, state: FSMContext):
         [Btn(text="💬 Во все групповые чаты бота", callback_data="hub:bc_aud:chats")],
         [Btn(text="◀️ В Центр управления", callback_data="hub:home")],
     ])
-    await safe_edit(cq.message, "📢 <b>Расширенная рассылка Aurelian RP</b>\n\nВыберите целевую аудиторию:", kb)
+    await safe_edit(cq.message, "📢 <b>Расширенная рассылка Гриша AI</b>\n\nВыберите целевую аудиторию:", kb)
     await cq.answer()
 
 
@@ -749,7 +749,7 @@ async def cb_hub_bcast_aud(cq: CallbackQuery, state: FSMContext):
         f"📢 Аудитория: <b>{aud.upper()}</b>\n\n"
         "Отправьте сообщение (текст или фото с подписью).\n"
         "Чтобы прикрепить инлайн-кнопку, добавьте последней строкой:\n"
-        "<code>[Кнопка: Перейти в @AurelianRP | https://t.me/AurelianRP]</code>",
+        "<code>[Кнопка: Перейти в @GrishaaAI | https://t.me/GrishaaAI]</code>",
         Kb(inline_keyboard=[[Btn(text="◀️ Отмена", callback_data="hub:bcast")]]),
     )
     await cq.answer()
@@ -841,15 +841,15 @@ async def cb_hub_bk_create(cq: CallbackQuery, state: FSMContext):
     if not _is_owner(cq.from_user.id):
         return await cq.answer("⛔ Нет доступа", show_alert=True)
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
-    raw_path = _backup_dir() / f"aurelian_backup_{stamp}.db"
-    gz_path = _backup_dir() / f"aurelian_backup_{stamp}.db.gz"
+    raw_path = _backup_dir() / f"grisha_backup_{stamp}.db"
+    gz_path = _backup_dir() / f"grisha_backup_{stamp}.db.gz"
     await db.backup_to(str(raw_path))
     with open(raw_path, "rb") as f_in, gzip.open(gz_path, "wb") as f_out:
         shutil.copyfileobj(f_in, f_out)
     try:
         await cq.message.answer_document(
             FSInputFile(gz_path),
-            caption=f"💾 Резервная копия Aurelian Bot создана: <code>{gz_path.name}</code>",
+            caption=f"💾 Резервная копия Гриша AI создана: <code>{gz_path.name}</code>",
         )
     except Exception:
         pass

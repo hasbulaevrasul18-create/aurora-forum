@@ -189,7 +189,7 @@ async def purchase_vip_with_balance_or_coins(user_id: int, days: int, currency: 
                 ),
             )
             await conn.commit()
-            return True, f"👑 Aurelian VIP продлён на {days} дн.!", new_until
+            return True, f"👑 Гриша AI VIP продлён на {days} дн.!", new_until
         except Exception:
             await conn.rollback()
             raise
@@ -356,12 +356,12 @@ async def _render_donate_hub(uid: int) -> tuple[str, Kb]:
     vip_str = f"активен до <b>{fmt_dt(until)} МСК</b>" if until > int(time.time()) else "не активен"
 
     lines = [
-        "💎 <b>Донат-центр и Aurelian VIP</b>\n",
+        "💎 <b>Донат-центр и Гриша AI VIP</b>\n",
         f"💳 Рублёвый баланс: <b>{u.get('balance', 0)} ₽</b>",
-        f"💠 Кристаллы Aurelian: <b>{fmt_num(gems)} 💠</b>",
+        f"💠 Кристаллы Гриши AI: <b>{fmt_num(gems)} 💠</b>",
         f"🪙 Игровые монеты: <b>{fmt_num(prof['coins'])} 🪙</b>",
         f"👑 Статус VIP: {vip_str}\n",
-        "<b>Пакеты Aurelian VIP (7 / 30 / 90 дней):</b>",
+        "<b>Пакеты Гриша AI VIP (7 / 30 / 90 дней):</b>",
     ]
     rows: list[list[Btn]] = []
     for days in sorted(config.VIP_DAYS_PLANS.keys()):
@@ -450,7 +450,7 @@ async def cb_don2_offers(cq: CallbackQuery, toast: str | None = None):
     async with db.conn.execute("SELECT offer_key FROM special_offer_purchases WHERE user_id=?", (uid,)) as pcur:
         bought = {str(r["offer_key"]) for r in await pcur.fetchall()}
 
-    lines = ["🔥 <b>Спецпредложения и Выгодные Наборы Aurelian</b>\n"]
+    lines = ["🔥 <b>Спецпредложения и Выгодные Наборы Гриши AI</b>\n"]
     rows: list[list[Btn]] = []
     for o in offers:
         okey = str(o["offer_key"])
@@ -480,7 +480,7 @@ async def cb_don2_gems(cq: CallbackQuery, toast: str | None = None):
     u = await db.get_user(uid) or {"balance": 0}
     gems = await get_gems(uid)
     lines = [
-        "💠 <b>Кристаллы Aurelian (Премиум-валюта)</b>\n",
+        "💠 <b>Кристаллы Гриши AI (Премиум-валюта)</b>\n",
         f"Ваш баланс: <b>{u.get('balance', 0)} ₽</b> | <b>{fmt_num(gems)} 💠</b>\n",
         "<b>Покупка кристаллов с рублёвого баланса:</b>",
     ]
@@ -556,8 +556,8 @@ async def cb_don2_promo(cq: CallbackQuery, state: FSMContext):
     await state.set_state(VipDonateFSM.promo_code_input)
     await safe_edit(
         cq.message,
-        "🎟 <b>Активация промокода Aurelian RP</b>\n\n"
-        "Отправьте промокод сообщением (например: <code>AURELIAN</code>):",
+        "🎟 <b>Активация промокода Гриши AI</b>\n\n"
+        "Отправьте промокод сообщением (например: <code>ГРИША AI</code>):",
         Kb(inline_keyboard=[[Btn(text="◀️ Назад", callback_data="don2:home")]]),
     )
     await cq.answer()
@@ -582,7 +582,7 @@ async def cb_don2_referrals(cq: CallbackQuery, toast: str | None = None):
         claimed = {int(r["milestone"]) for r in await cur.fetchall()}
 
     lines = [
-        "👥 <b>Реферальная программа Aurelian RP</b>\n",
+        "👥 <b>Реферальная программа Гриши AI</b>\n",
         f"🔗 Ваша ссылка: <code>{ref_link}</code>",
         f"👤 Приглашено друзей: <b>{ref_cnt}</b> (за каждого друга сразу +{config.REF_REWARD} 🪙)\n",
         "<b>Бонусные рубежи приглашений:</b>",
@@ -762,7 +762,7 @@ async def _render_cases_v2(uid: int, cat: str = "all") -> tuple[str, Kb]:
     tickets = await db.tickets_all(uid)
 
     lines = [
-        "📦 <b>Кейс-холл Aurelian RP</b>",
+        "📦 <b>Кейс-холл Гриши AI</b>",
         f"🪙 Монеты: <b>{fmt_num(prof['coins'])}</b> | ⭐ Уровень: <b>{lvl}</b> (скидка −{levels.discount_pct(lvl)}%)\n",
     ]
     cat_btns = [

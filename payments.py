@@ -28,7 +28,7 @@ def gen_bonus_code() -> str:
     Код равен деньгам, поэтому берём криптостойкий secrets, а не random."""
     letters, digits = string.ascii_uppercase, string.digits
     pick = lambda alphabet, n: "".join(secrets.choice(alphabet) for _ in range(n))
-    return f"AURELIAN-{pick(letters, 4)}{pick(digits, 3)}-{pick(digits, 3)}{pick(letters, 3)}"
+    return f"GRISHA-{pick(letters, 4)}{pick(digits, 3)}-{pick(digits, 3)}{pick(letters, 3)}"
 
 
 async def issue_promo(user_id: int, donate: int, virts: int, source: str, ref: int) -> tuple[str | None, str]:
@@ -108,7 +108,7 @@ async def approve_payment(pid: int, bot: Bot):
             from vip_system import status_line
             await bot.send_message(
                 p["user_id"],
-                f"👑 <b>Оплата подтверждена! AURELIAN VIP активирован.</b>\n\n"
+                f"👑 <b>Оплата подтверждена! ГРИША AI VIP активирован.</b>\n\n"
                 f"Срок: <b>{int(p['package_bonus'])} дней</b>\n{await status_line(p['user_id'])}\n\n"
                 "Все VIP-преимущества уже доступны. Открой /vip, чтобы посмотреть их.",
             )

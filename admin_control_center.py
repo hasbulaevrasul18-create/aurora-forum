@@ -38,7 +38,7 @@ def kb(rows):
 
 def home_kb():
     return kb([
-        [B(text="🎛 Единый Центр Aurelian (v2)", callback_data="hub:home")],
+        [B(text="🎛 Единый Центр Гриши AI (v2)", callback_data="hub:home")],
         [B(text="📱 Управление Лаунчером", callback_data="lnch:menu"), B(text="☁️ Turso / Восстановление", callback_data="hub:turso")],
         [B(text="👥 Игроки", callback_data="ac:users"), B(text="💰 Экономика", callback_data="ac:economy")],
         [B(text="👑 Кланы", callback_data="ac:clans"), B(text="💳 Платежи", callback_data="ac:payments")],
@@ -54,7 +54,7 @@ def home_kb():
     ])
 
 async def show_home(target, state=None):
-    text = ("🛠 <b>Центр управления Aurelian RP</b>\n\n"
+    text = ("🛠 <b>Центр управления Гриши AI</b>\n\n"
             "Управление лаунчером, игроками, экономикой, кланами, платежами, рынком, бэкапами и Turso.\n"
             "Автоматические правила защиты чатов этим модулем не изменяются.")
     if isinstance(target, Message):
@@ -387,7 +387,7 @@ async def ac_stats(cq:CallbackQuery):
         try:
             async with db.conn.execute(f"SELECT COUNT(*) FROM {table}") as cur: stats[table]=(await cur.fetchone())[0]
         except Exception: stats[table]=0
-    text=("📊 <b>Статистика Aurelian</b>\n\n"+"\n".join(f"• {k}: <b>{v}</b>" for k,v in stats.items()))
+    text=("📊 <b>Статистика Гриши AI</b>\n\n"+"\n".join(f"• {k}: <b>{v}</b>" for k,v in stats.items()))
     await safe_edit(cq.message,text,kb([[B(text="◀️ Назад",callback_data="ac:home")]])); await cq.answer()
 
 @router.callback_query(F.data == "ac:logs")

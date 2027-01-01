@@ -31,7 +31,7 @@ async def aurora_health_cmd(message: Message):
         db_path = config.DB_PATH
         size = os.path.getsize(db_path) if os.path.isfile(db_path) else 0
         await message.answer(
-            "🩺 <b>Диагностика Aurelian</b>\\n"
+            "🩺 <b>Диагностика Гриши AI</b>\\n"
             f"SQLite: <b>{'OK' if integrity == 'ok' else 'ОШИБКА'}</b>\\n"
             f"Таблиц: <b>{tables}</b>\\n"
             f"Файл БД: <b>{size:,} байт</b>\\n"
@@ -119,7 +119,7 @@ async def events_cmd(message: Message):
     if not events:
         await message.answer("🎉 Сейчас нет активных событий. Заглядывай позже!")
         return
-    lines = ["🎉 <b>События Aurelian</b>"]
+    lines = ["🎉 <b>События Гриши AI</b>"]
     buttons = []
     now = int(time.time())
     for event in events:
@@ -164,7 +164,7 @@ async def event_create_cmd(message: Message):
         await message.answer("Часы: 1–720, награда: 0–10 000 000.")
         return
     now = int(time.time())
-    event_id = await db.event_create(parts[3], "Участвуй и следи за новостями Aurelian!", reward,
+    event_id = await db.event_create(parts[3], "Участвуй и следи за новостями Гриши AI!", reward,
                                      now, now + hours * 3600, message.from_user.id)
     if not event_id:
         await message.answer("Не удалось создать событие.")

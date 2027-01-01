@@ -27,11 +27,11 @@ router = Router(name="aurelian_economy")
 # ───────────────────── БАЗОВЫЕ КАТАЛОГИ (переопределяются из БД) ─────────────────────
 
 BASE_BUSINESSES: dict[str, dict[str, Any]] = {
-    "coffee": {"name": "☕ Кофейня Aurelian", "price": 15000, "income": 450, "expenses": 70, "max": 5},
+    "coffee": {"name": "☕ Кофейня Гриши AI", "price": 15000, "income": 450, "expenses": 70, "max": 5},
     "carwash": {"name": "🚗 Детейлинг-центр", "price": 35000, "income": 1100, "expenses": 180, "max": 5},
     "shop": {"name": "🏪 Супермаркет 24/7", "price": 90000, "income": 3200, "expenses": 520, "max": 5},
     "club": {"name": "🎉 Ночной клуб Mirage", "price": 250000, "income": 10000, "expenses": 1600, "max": 5},
-    "casino": {"name": "🎰 Гранд-Казино Aurelian", "price": 750000, "income": 32000, "expenses": 5000, "max": 5},
+    "casino": {"name": "🎰 Гранд-Казино Гриши AI", "price": 750000, "income": 32000, "expenses": 5000, "max": 5},
     "it_park": {"name": "💻 IT-Корпорация Layero", "price": 1500000, "income": 68000, "expenses": 10500, "max": 5},
 }
 
@@ -40,7 +40,7 @@ BASE_HOUSES: dict[str, dict[str, Any]] = {
     "penthouse": {"name": "🌆 Пентхаус в Сити", "price": 140000, "base_rent": 520, "base_prestige": 260},
     "villa": {"name": "🏡 Прибрежная вилла", "price": 250000, "base_rent": 950, "base_prestige": 480},
     "mansion": {"name": "🏰 Резиденция Магната", "price": 1000000, "base_rent": 4200, "base_prestige": 1500},
-    "island": {"name": "🏝 Частный остров Aurelian", "price": 2800000, "base_rent": 12500, "base_prestige": 4200},
+    "island": {"name": "🏝 Частный остров Гриши AI", "price": 2800000, "base_rent": 12500, "base_prestige": 4200},
 }
 
 HOUSE_MODULES: dict[str, dict[str, Any]] = {
@@ -57,7 +57,7 @@ BASE_CARS: dict[str, dict[str, Any]] = {
     "coupe": {"name": "🏎 Спортивное купе", "price": 78000, "base_power": 260},
     "sport": {"name": "🏎 Спорткар GT", "price": 120000, "base_power": 340},
     "suv": {"name": "🚙 Бронированный SUV", "price": 220000, "base_power": 390},
-    "super": {"name": "🚀 Суперкар Aurelian V12", "price": 800000, "base_power": 620},
+    "super": {"name": "🚀 Суперкар Grisha V12", "price": 800000, "base_power": 620},
     "hyper": {"name": "⚡ Гиперкар Империал", "price": 1950000, "base_power": 980},
 }
 
@@ -86,11 +86,11 @@ CAR_COLLECTIONS: dict[str, dict[str, Any]] = {
         "title_unlock": "",
     },
     "imperial_fleet": {
-        "title": "👑 Гараж Императора Aurelian",
+        "title": "👑 Гараж Императора Гриши AI",
         "cars": ("sport", "super", "hyper"),
         "reward_coins": 150000,
         "income_bonus_pct": 10,
-        "title_unlock": "🏎 Автомагнат Aurelian",
+        "title_unlock": "🏎 Автомагнат Гриши AI",
     },
 }
 
@@ -536,7 +536,7 @@ async def _empire_overview(uid: int, auto_claim: bool = False) -> tuple[str, Kb]
     net_hr = ((max(0, gross_hr - exp_hr) + rent_hr_total) * (100 + mult_pct)) // 100
 
     out = [
-        "🏙 <b>Империя Aurelian RP</b>",
+        "🏙 <b>Империя Гриши AI</b>",
         f"🪙 Монеты: <b>{fmt_num(prof['coins'])}</b>  |  💠 Кристаллы: <b>{fmt_num(gems)}</b>",
         f"📈 Чистый поток: <b>+{fmt_num(net_hr)} 🪙/ч</b> <i>(бонус +{mult_pct}%: VIP/Авто/Клан)</i>",
     ]
@@ -898,7 +898,7 @@ async def cb_house_menu(cq: CallbackQuery, toast: str | None = None):
     async with db.conn.execute("SELECT house_key FROM owned_houses WHERE user_id=?", (uid,)) as cur:
         owned = [str(r["house_key"]) for r in await cur.fetchall()]
 
-    lines = ["🏡 <b>Недвижимость Aurelian RP</b>\n"]
+    lines = ["🏡 <b>Недвижимость Гриши AI</b>\n"]
     rows: list[list[Btn]] = []
 
     if owned:
@@ -1043,7 +1043,7 @@ async def cb_car_menu(cq: CallbackQuery, toast: str | None = None):
     async with db.conn.execute("SELECT car_key FROM owned_cars WHERE user_id=?", (uid,)) as cur:
         owned = {str(r["car_key"]) for r in await cur.fetchall()}
 
-    lines = ["🚗 <b>Автопарк и Тюнинг-ателье Aurelian</b>\n"]
+    lines = ["🚗 <b>Автопарк и Тюнинг-ателье Гриши AI</b>\n"]
     rows: list[list[Btn]] = []
     for ck, ccfg in car_cat.items():
         if ck in owned:
@@ -1175,7 +1175,7 @@ async def cb_car_collections(cq: CallbackQuery, toast: str | None = None):
     async with db.conn.execute("SELECT collection_key FROM car_collection_claims WHERE user_id=?", (uid,)) as cur:
         claimed = {str(r["collection_key"]) for r in await cur.fetchall()}
 
-    lines = ["🏆 <b>Коллекции автомобилей Aurelian</b>\nСоберите сет машин и получите единоразовую премию + вечный бонус к доходу бизнесов!\n"]
+    lines = ["🏆 <b>Коллекции автомобилей Гриши AI</b>\nСоберите сет машин и получите единоразовую премию + вечный бонус к доходу бизнесов!\n"]
     rows: list[list[Btn]] = []
     for col_key, col in CAR_COLLECTIONS.items():
         req = col["cars"]
@@ -1591,7 +1591,7 @@ async def _render_market_home(uid: int, filter_type: str = "all") -> tuple[str, 
         lots = await cur.fetchall()
 
     lines = [
-        "🏪 <b>Маркетплейс Aurelian RP</b>",
+        "🏪 <b>Маркетплейс Гриши AI</b>",
         f"Комиссия площадки с продавца: <b>{fee_pct}%</b> | Все улучшения и тюнинг сохраняются 100%!\n",
     ]
     rows: list[list[Btn]] = [

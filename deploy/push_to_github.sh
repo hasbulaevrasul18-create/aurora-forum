@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-#  Aurelian Bot v18 — залить проект в свой GitHub-репозиторий
+#  Гриша AI v18 — залить проект в свой GitHub-репозиторий
 #
 #  Использование:
 #     bash deploy/push_to_github.sh https://github.com/ЛОГИН/aurelian-bot.git
@@ -45,9 +45,9 @@ git add -A
 if git diff --cached --quiet; then
   echo "ℹ️  Новых изменений нет — коммит не нужен."
 else
-  git -c user.name="${GIT_NAME:-Aurelian Deploy}" \
+  git -c user.name="${GIT_NAME:-Гриши AI Deploy}" \
       -c user.email="${GIT_EMAIL:-deploy@localhost}" \
-      commit -qm "Aurelian Bot v18 — chat center, rassylka, zashchita, Turso" || true
+      commit -qm "Гриша AI v18 — chat center, rassylka, zashchita, Turso" || true
   echo "✅ Коммит создан."
 fi
 

@@ -1,4 +1,4 @@
-"""Раздел 5: Полноценная Inline-система Кланов Aurelian RP.
+"""Раздел 5: Полноценная Inline-система Кланов Гриша AI.
 
 Строго 5 рангов (Участник, Ветеран, Офицер, Заместитель, Глава), настраиваемые права
 для каждого ранга, индивидуальные ежедневные зарплаты для каждого из 5 рангов, приём
@@ -64,7 +64,7 @@ TERRITORIES_CATALOG: dict[str, dict[str, Any]] = {
     "port": {"title": "⚓️ Морской Порт", "hourly_coins": 1900},
     "oil_fields": {"title": "🛢 Нефтевышки", "hourly_coins": 3200},
     "tech_valley": {"title": "💻 Кремниевый Квартал", "hourly_coins": 2900},
-    "airport": {"title": "✈️ Аэропорт Aurelian", "hourly_coins": 2200},
+    "airport": {"title": "✈️ Аэропорт Гриши AI", "hourly_coins": 2200},
     "vinewood": {"title": "🌴 Холмы Вайнвуд", "hourly_coins": 3500},
     "industrial": {"title": "🏭 Промзона", "hourly_coins": 1600},
 }
@@ -544,7 +544,7 @@ async def _render_clan_hub(uid: int, chat_id: int) -> tuple[str, Kb]:
         ) as cur:
             top_clans = await cur.fetchall()
         lines = [
-            "👑 <b>Кланы и Синдикаты Aurelian RP</b>\n",
+            "👑 <b>Кланы и Синдикаты Гриши AI</b>\n",
             "Вы пока не состоите в клане. Основание собственного клана стоит <b>25 000 🪙</b>, "
             "либо подайте заявку в один из действующих кланов кнопкой ниже!\n",
             "<b>Топ активных кланов:</b>",
@@ -1135,7 +1135,7 @@ async def cb_cl5_quests(cq: CallbackQuery, toast: str | None = None):
         now = int(time.time())
         starters = [
             ("Снабжение синдиката (совместные смены)", 5, 20000),
-            ("Патруль районов Aurelian", 8, 35000),
+            ("Патруль районов Гриши AI", 8, 35000),
         ]
         for qtitle, qtarg, qrew in starters:
             await db.conn.execute(
@@ -1309,7 +1309,7 @@ async def cb_cl5_rating(cq: CallbackQuery):
         "ORDER BY elo DESC, terrs DESC, c.treasury DESC LIMIT 15"
     ) as cur:
         rows = await cur.fetchall()
-    lines = ["🏆 <b>Рейтинг кланов Aurelian RP</b>\n"]
+    lines = ["🏆 <b>Рейтинг кланов Гриши AI</b>\n"]
     if not rows:
         lines.append("Пока не создано ни одного клана.")
     for idx, r in enumerate(rows, 1):

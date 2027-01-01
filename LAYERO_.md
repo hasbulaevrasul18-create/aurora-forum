@@ -1,4 +1,4 @@
-# 🚀 Запуск Aurelian RP Bot на Layero — по шагам
+# 🚀 Запуск Гриша AI на Layero — по шагам
 
 Всё уже настроено. Тебе нужно вписать **3–5 значений** и задеплоить.
 
@@ -29,13 +29,13 @@ OWNER_ID=
 После первого деплоя Layero выдаст адрес вида:
 
 ```
-https://aurelian-bot.layero.app
+https://aurelian56.onrender.com
 ```
 
 Впиши его в `.env` (без слэша в конце):
 
 ```env
-WEBHOOK_URL=https://aurelian-bot.layero.app
+WEBHOOK_URL=https://aurelian56.onrender.com
 ```
 
 > **Зачем это нужно.** Layero усыпляет контейнер, когда нет запросов.
@@ -146,7 +146,7 @@ CLI сам определит Python, соберёт и выдаст адрес 
    ```
    https://твой-проект.layero.app
    ```
-   Должен открыться портал Aurelian RP с лаунчером.
+   Должен открыться портал Гриши AI с лаунчером.
 
 2. **Проверь API:**
    ```

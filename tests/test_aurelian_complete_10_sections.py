@@ -128,16 +128,16 @@ class AurelianComplete10SectionsTests(unittest.IsolatedAsyncioTestCase):
     async def test_00_launcher_api_and_emergency_toggle(self):
         payload = await build_launcher_api_payload()
         self.assertEqual(payload["project"], "Aurelian RP")
-        self.assertEqual(payload["links"]["telegram"], "https://t.me/AurelianRP")
+        self.assertEqual(payload["links"]["telegram"], "https://t.me/GrishaaAI")
         self.assertEqual(payload["links"]["vk"], "https://vk.com/AurelianRP")
-        self.assertEqual(payload["links"]["site"], "https://aurelian.layero.app")
+        self.assertEqual(payload["links"]["site"], "https://t.me/GrishaaAI")
         self.assertFalse(payload["emergency_update"])
         self.assertGreaterEqual(len(payload["news"]), 1)
 
         await save_launcher_settings({"emergency_update": True})
         payload2 = await build_launcher_api_payload()
         self.assertTrue(payload2["emergency_update"])
-        self.assertIn("@AurelianRP", payload2["emergency_message"])
+        self.assertIn("@GrishaaAI", payload2["emergency_message"])
         await save_launcher_settings({"emergency_update": False})
 
     async def test_00b_restored_original_launcher_routes(self):
