@@ -4,6 +4,7 @@ import logging
 import os
 
 from aiogram import Bot, Dispatcher
+from aiogram.exceptions import TelegramConflictError
 from aiogram.client.default import DefaultBotProperties
 from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.types import BotCommand
@@ -607,12 +608,36 @@ async def main():
         log.warning("deleteWebhook не удался (%s) — продолжаю в polling", exc)
     http_runner = runner
     log.info("Бот @%s запущен в режиме POLLING!", me.username)
+    asyncio.create_task(_poll_watchdog(bot))
     try:
         await dp.start_polling(bot, allowed_updates=allowed_updates)
     finally:
         await http_runner.cleanup()
         await bot.session.close()
         await db.conn.close()
+
+
+async def _poll_watchdog(bot: Bot) -> None:
+    """v28: если поллинг «залип» (сеть, Render, Telegram) — сами перезапускаем его.
+
+    Раз в 90 секунд пробуем getUpdates коротким запросом: 200 — связь есть,
+    409 Conflict — поллинг живой (это норма), любая ошибка сети подряд 3 раза — рестарт.
+    """
+    fails = 0
+    while True:
+        await asyncio.sleep(90)
+        try:
+            ok = await bot.get_updates(offset=-1, timeout=0, limit=1)
+            fails = 0
+            log.debug("Сторож: связь с Telegram есть (%s апдейтов)", len(ok))
+        except TelegramConflictError:
+            fails = 0  # 409 = наш же поллинг работает, всё в порядке
+        except Exception as exc:  # noqa: BLE001
+            fails += 1
+            log.warning("Сторож: Telegram не ответил (%s/3): %s", fails, exc)
+            if fails >= 3:
+                log.error("Сторож: поллинг похоже встал — выхожу, чтобы Render поднял процесс заново")
+                os._exit(3)  # noqa: SLF001
 
 
 if __name__ == "__main__":

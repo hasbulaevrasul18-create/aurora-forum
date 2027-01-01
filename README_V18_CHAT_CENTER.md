@@ -588,3 +588,11 @@ AI_FALLBACK_MODEL=llama-3.3-70b-versatile
 * HTTP — через `aiohttp`, любой OpenAI-совместимый `/chat/completions`
   (`Authorization: Bearer`, `messages`, `max_tokens`);
 * ответы экранируются (`html.escape`) и нарезаются по 3800 символов.
+
+## v28 (кратко)
+* 4-й уровень доброты `extreme` — супер хардкор (`grisha_style.EXTREME`).
+* Модели ИИ видит только владелец; остальным — «Гриша AI».
+* Квота ИИ работает в `/aiask`, ЛС, группах и каналах.
+* Кнопки 4 режимов доброты в две строки (`ai:md:`), права `chats_can_mode`.
+* Канал `@GrishaaAI` в меню и в `config.OFFICIAL_CHANNELS`.
+* Защита старта (`DB_BOOT_TIMEOUT`) и сторож поллинга `_poll_watchdog`.
