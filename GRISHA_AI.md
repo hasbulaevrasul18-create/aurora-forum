@@ -262,3 +262,24 @@
 **Turso:** данные перенесены со старой `josss-suka` (188 таблиц, 1180 строк, 10 юзеров, баланс 399 999 802)
 в новую `du-vvvvvvvc` — проверено: 10 юзеров, сумма балансов совпадает, 202 таблицы, индексы 37/37.
 Чужие таблицы с теми же именами не удалены, а переименованы в `oldapp_*`.
+
+
+## v29 — ребрендинг: Aurelian → Гриша AI
+
+**Что стало:**
+* `PROJECT_NAME` / `PROJECT_SHORT` = «Гриша AI», официальный тег `@GrishaaAI`, канал `t.me/GrishaaAI`.
+* Все ссылки на бренд — только канал: `OFFICIAL_TG_URL`, `OFFICIAL_VK_URL`, `OFFICIAL_SITE_URL`,
+  `GRISHA_CHANNEL_URL` → `https://t.me/GrishaaAI`. Кнопки VK / сайта / лаунчера из главного меню убраны,
+  осталась одна «📢 Канал Гриши AI @GrishaaAI».
+* Промокод: `AURELIAN` → **`GRISHA`** (код в `promo_codes_v2`, сид в `aurelian_core.seed_aurelian_defaults`).
+* Приветствие, VIP, кейсы, сезон, кланы, турниры, экономика, лаунчер, портал `/` — всё переписано на «Гриша AI»
+  (склонения подогнаны: «Империя Гриши AI», «Кофейня Гриши AI», «лаунчер Гриши AI»).
+* Лаунчер: `GrishaAI_Launcher.apk`, `<title>Гриша AI — Официальный Лаунчер и Сервер</title>`.
+* База подчищена тем же набором замен: `promo_codes_v2`, `launcher_news`, `special_offers`,
+  `economy_catalog`, `categories`, `settings.broadcast_text`, `ai_log`.
+
+**Что осталось как есть (намеренно, наружу не видно):**
+* имена модулей `aurelian_*.py`, SQL-таблицы `aurelian_kv` / `aurelian_wallets` / `aurelian_idempotency` /
+  `aurelian_quests_progress`, имена логгеров `aurelian.*`, env-имена, callback-префиксы;
+* адрес сервиса `https://aurelian56.onrender.com` (это реальный Render-хост, не бренд).
+Переименовать и это — отдельная задача v30 с миграцией таблиц и правкой импортов.
