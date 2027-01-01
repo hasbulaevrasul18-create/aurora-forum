@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: aurelian-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u main.py
+    healthCheckPath: /health
+    # Frankfurt — ближе к RU/EU, меньше задержка бота
+    region: frankfurt
+    # 1 = пересобирать при каждом git push; поставь false, если не нужно
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: USE_POLLING
+        value: "1"
+      - key: DATABASE_BACKEND
+        value: turso
+      # sync: false → значение вписывается в Render → Environment (URL своей базы!)
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      # ─── v18: надёжное подключение к базе ───
+      - key: TURSO_CONNECT_RETRIES
+        value: "4"
+      - key: TURSO_QUERY_TIMEOUT
+        value: "30"
+      # 1 — если Turso недоступен, бот поднимается на локальном SQLite (данные Turso не трогаются)
+      - key: TURSO_FALLBACK_SQLITE
+        value: "1"
+      # 1 — строгий режим: падать, но НЕ подменять базу молча
+      - key: TURSO_STRICT
+        value: "0"
+      # Транспорт Turso: auto (WebSocket → HTTP при отказе) | http | ws
+      - key: TURSO_TRANSPORT
+        value: "auto"
+      # Цена отписки от рассылки в монетах (0 = отписаться нельзя)
+      - key: BROADCAST_UNSUB_PRICE
+        value: "5000"

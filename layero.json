@@ -1,0 +1,12 @@
+{
+  "$schema": "https://layero.ru/schema/layero-v2.json",
+  "runtime": "python_web",
+  "startCommand": "python -u main.py",
+  "installCommand": "pip install -r requirements.txt",
+  "memory_mb": 1024,
+  "idle_timeout_s": 86400,
+  "env": {
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora RP — Лаунчер + Бот Управления (Live Демо)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 15%, #0c2742 0%, #060913 55%, #05070e 100%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+    }
+    .top-badge {
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: #38bdf8;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+    h1.page-title {
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #00e5ff, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.page-sub {
+      color: #94a3b8;
+      font-size: 13px;
+      text-align: center;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+    .workspace {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 1060px;
+    }
+
+    /* PHONE MOCKUP */
+    .phone-frame {
+      width: 375px;
+      height: 760px;
+      border-radius: 40px;
+      border: 8px solid #1e293b;
+      background: #070b14 url('/assets/bg.png') center/cover no-repeat;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 35px rgba(0, 229, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-overlay {
+      background: rgba(7, 11, 20, 0.74);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .phone-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 26px 15px 20px;
+      scrollbar-width: none;
+    }
+    .phone-scroll::-webkit-scrollbar { display: none; }
+
+    /* HEADER IN PHONE */
+    .l-header { display: flex; align-items: center; gap: 11px; }
+    .l-logo { width: 46px; height: 46px; border-radius: 11px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,229,255,0.25); }
+    .l-brand { flex: 1; }
+    .l-brand-title { font-size: 19px; font-weight: 900; letter-spacing: 0.4px; }
+    .l-brand-sub { font-size: 10.5px; font-weight: 800; color: #38bdf8; }
+    .l-tg-pill {
+      background: #0f2942;
+      border: 1px solid #00e5ff;
+      color: #fff;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 20px;
+    }
+
+    /* CARDS */
+    .l-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid #1e3a5f;
+      border-radius: 17px;
+      padding: 14px;
+      margin-top: 13px;
+    }
+    .srv-top { display: flex; justify-content: space-between; align-items: center; }
+    .srv-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: #062e24;
+      color: #34d399;
+      border: 1px solid #10b981;
+    }
+    .srv-badge.offline { background: #2c0b14; color: #f87171; border-color: #ef4444; }
+    .srv-refresh {
+      font-size: 11px; font-weight: 700; color: #94a3b8;
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 9px; padding: 4px 9px; cursor: pointer;
+    }
+    .srv-name { font-size: 17px; font-weight: 800; margin-top: 9px; }
+    .srv-stats { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 12px; }
+    .srv-ip { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+    .bar-track { height: 7px; background: #1e293b; border-radius: 6px; margin-top: 10px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 12%; background: linear-gradient(90deg, #00e5ff, #8b5cf6); border-radius: 6px; transition: width 0.4s; }
+
+    .nick-label { font-size: 10.5px; font-weight: 800; color: #94a3b8; }
+    .nick-input {
+      width: 100%; margin-top: 7px; padding: 11px 13px;
+      border-radius: 11px; border: 1px solid #2563eb;
+      background: #090e1a; color: #fff; font-size: 14.5px; font-weight: 700;
+      outline: none;
+    }
+    .play-btn {
+      width: 100%; margin-top: 13px; padding: 14px;
+      border-radius: 13px; border: 1px solid #7dd3fc;
+      background: linear-gradient(90deg, #00f0ff, #38bdf8, #818cf8);
+      color: #041019; font-weight: 900; font-size: 15px;
+      cursor: pointer; transition: transform 0.12s;
+    }
+    .play-btn:active { transform: scale(0.98); }
+    .play-hint { text-align: center; color: #64748b; font-size: 10.5px; margin-top: 5px; }
+
+    /* EMERGENCY BLOCK */
+    .em-box {
+      margin-top: 13px; padding: 13px;
+      border-radius: 13px; background: rgba(43, 9, 20, 0.95);
+      border: 2px solid #ff3b5c;
+      animation: pulseBorder 1.8s infinite;
+    }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 rgba(255, 59, 92, 0.4); }
+      50% { box-shadow: 0 0 18px rgba(255, 59, 92, 0.55); }
+    }
+    .em-title { color: #ff6b81; font-size: 12px; font-weight: 900; }
+    .em-msg { color: #fff; font-size: 14.5px; font-weight: 800; margin-top: 5px; line-height: 1.35; }
+    .em-link { display: block; color: #38bdf8; font-size: 11.5px; font-weight: 700; margin-top: 4px; text-decoration: none; }
+    .em-btn {
+      display: block; text-align: center; text-decoration: none;
+      margin-top: 11px; padding: 12px; border-radius: 11px;
+      background: linear-gradient(90deg, #ff2e54, #ff6b35);
+      color: #fff; font-weight: 900; font-size: 13px;
+    }
+
+    .promo-card {
+      margin-top: 13px; padding: 11px 13px; border-radius: 15px;
+      background: linear-gradient(90deg, rgba(23,16,58,0.88), rgba(13,37,63,0.88));
+      border: 1px solid #6366f1;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
+    }
+    .promo-title { color: #fde047; font-size: 12.5px; font-weight: 800; }
+    .promo-desc { color: #cbd5e1; font-size: 10.5px; margin-top: 2px; }
+    .promo-copy { background: #312e81; border: 1px solid #818cf8; color: #fff; font-size: 9.5px; font-weight: 800; padding: 6px 9px; border-radius: 9px; }
+
+    .sec-title { font-size: 11.5px; font-weight: 800; color: #94a3b8; margin-top: 16px; margin-bottom: 7px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .q-tile {
+      background: rgba(15, 23, 42, 0.88); border-radius: 13px;
+      padding: 11px 12px; text-decoration: none; color: #fff;
+      border: 1px solid #334155; display: block;
+    }
+    .q-tile-t { font-size: 13px; font-weight: 800; }
+    .q-tile-s { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
+
+    .news-card {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid #1e293b;
+      border-radius: 14px; padding: 12px 13px; margin-bottom: 9px;
+    }
+    .news-top { display: flex; justify-content: space-between; align-items: center; }
+    .news-tag { font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 7px; background: #131c31; border: 1px solid #00e5ff; color: #00e5ff; }
+    .news-date { font-size: 10.5px; color: #64748b; }
+    .news-title { font-size: 14px; font-weight: 800; margin-top: 7px; }
+    .news-text { font-size: 12px; color: #cbd5e1; margin-top: 4px; line-height: 1.4; }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      height: 58px; background: rgba(10, 15, 29, 0.96);
+      border-top: 1px solid #1e293b;
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      padding: 8px;
+      gap: 6px;
+    }
+    .nav-tab {
+      border: none; background: transparent; color: #94a3b8;
+      font-size: 12px; font-weight: 800; border-radius: 999px; cursor: pointer;
+    }
+    .nav-tab.active {
+      background: linear-gradient(90deg, #00c6ff, #7c3aed);
+      color: #fff;
+    }
+
+    /* RIGHT SIDE: TELEGRAM BOT SIMULATOR */
+    .bot-panel {
+      width: 440px;
+      max-width: 100%;
+      background: #17212b;
+      border: 1px solid #242f3d;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.6);
+    }
+    .tg-header {
+      background: #242f3d;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #101921;
+    }
+    .tg-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, #00e5ff, #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #041019;
+    }
+    .tg-name { font-weight: 800; font-size: 15px; }
+    .tg-sub { font-size: 12px; color: #6ab2f2; }
+    .tg-body { padding: 16px; }
+    .tg-msg {
+      background: #182533;
+      border-radius: 14px 14px 14px 4px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      border: 1px solid #223346;
+    }
+    .tg-kb { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .tg-btn {
+      width: 100%; padding: 11px 12px;
+      background: #2b5278; hover: #35628e;
+      border: none; border-radius: 9px;
+      color: #fff; font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .tg-btn:hover { background: #346492; }
+    .tg-btn.danger { background: #9f1239; }
+    .tg-btn.danger:hover { background: #be123c; }
+    .tg-btn.success { background: #065f46; }
+    .tg-btn.success:hover { background: #047857; }
+
+    .add-form {
+      margin-top: 14px; padding: 13px; background: #0e1621;
+      border-radius: 12px; border: 1px solid #242f3d;
+    }
+    .add-form label { display: block; font-size: 11.5px; color: #8fa2b7; margin-bottom: 4px; margin-top: 8px; }
+    .add-form input, .add-form textarea, .add-form select {
+      width: 100%; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid #2b5278; background: #17212b; color: #fff; font-size: 13px;
+    }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; border: 1px solid #00e5ff; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      display: none; z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-badge">ГОТОВЫЙ АПК СОБРАН • ИНТЕРАКТИВНЫЙ СТЕНД ПРОВЕРКИ</div>
+  <h1 class="page-title">Aurora RP Launcher + Telegram Bot</h1>
+  <p class="page-sub">
+    Слева — точная копия интерфейса собранного <b>AuroraRP_Launcher.apk</b> (подключённого к живому серверу <b>188.127.241.8:7777</b>).
+    Справа — пульт вашего Telegram-бота: нажмите «Экстренное обновление» или добавьте новость и посмотрите, как мгновенно меняется лаунчер!
+  </p>
+
+  <div class="workspace">
+    <!-- ЛЕВАЯ ЧАСТЬ: ЭКРАН СМАРТФОНА -->
+    <div class="phone-frame">
+      <div class="phone-overlay">
+        <div class="phone-scroll" id="tabHome">
+          <div class="l-header">
+            <img src="/assets/logo.png" class="l-logo" alt="Aurora RP" />
+            <div class="l-brand">
+              <div class="l-brand-title">AURORA RP</div>
+              <div class="l-brand-sub">SAMP 0.3.7 • ROLE PLAY</div>
+            </div>
+            <a href="https://t.me/aurrpoff" target="_blank" class="l-tg-pill">✈️ @aurrpoff</a>
+          </div>
+
+          <div class="l-card">
+            <div class="srv-top">
+              <span id="srvBadge" class="srv-badge">● ПРОВЕРКА...</span>
+              <button class="srv-refresh" onclick="loadServer()">↻ Обновить</button>
+            </div>
+            <div class="srv-name" id="srvName">Aurora RP #1</div>
+            <div class="srv-stats">
+              <span class="srv-ip" onclick="copyText('188.127.241.8:7777', 'IP скопирован!')">IP: 188.127.241.8:7777 📋</span>
+              <span><b id="srvPlayers">Игроков: -- / 144</b> <span id="srvPing" style="color:#94a3b8">• -- мс</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="srvBar"></div></div>
+          </div>
+
+          <div class="l-card">
+            <div class="nick-label">👤 ВАШ ИГРОВОЙ НИКНЕЙМ (Имя_Фамилия)</div>
+            <input id="nickInput" class="nick-input" placeholder="Например: Alex_Aurora" value="Alex_Aurora" />
+
+            <div id="playSection">
+              <button class="play-btn" onclick="simulatePlay()">▶ &nbsp; ИГРАТЬ НА AURORA RP</button>
+              <div class="play-hint">Прямое подключение к серверу 188.127.241.8:7777</div>
+            </div>
+
+            <div id="emSection" class="em-box" style="display:none">
+              <div class="em-title">⚠️ ВЫШЛО ОБЯЗАТЕЛЬНОЕ ОБНОВЛЕНИЕ</div>
+              <div class="em-msg" id="emMessage">Обновите лаунчер в Телеграмме @aurrpoff</div>
+              <a href="https://t.me/aurrpoff" target="_blank" class="em-link" id="emLink">Ссылка: https://t.me/aurrpoff (@aurrpoff)</a>
+              <a href="https://t.me/aurrpoff" target="_blank" class="em-btn" id="emBtn">📲 ОБНОВИТЬ ЛАУНЧЕР В @aurrpoff</a>
+            </div>
+          </div>
+
+          <div class="promo-card" onclick="copyText(currentData.promo_code || '#aurora', 'Промокод скопирован!')">
+            <div>
+              <div class="promo-title" id="promoTitle">🎁 ПРОМОКОД НОВИЧКАМ: #aurora</div>
+              <div class="promo-desc" id="promoDesc">Введи промокод в игре и получи стартовый бонус!</div>
+            </div>
+            <div class="promo-copy">КОПИРОВАТЬ</div>
+          </div>
+
+          <div class="sec-title">ПОЛЕЗНЫЕ РАЗДЕЛЫ</div>
+          <div class="grid-2">
+            <a href="https://t.me/aurrpoff" target="_blank" class="q-tile" style="border-color:#0284c7">
+              <div class="q-tile-t">✈️ Telegram</div>
+              <div class="q-tile-s">@aurrpoff</div>
+            </a>
+            <a href="https://t.me/aurrpoff" target="_blank" class="q-tile" style="border-color:#a855f7">
+              <div class="q-tile-t">💎 Донат</div>
+              <div class="q-tile-s">Пополнить счёт</div>
+            </a>
+            <a href="https://t.me/aurrpoff" target="_blank" class="q-tile" style="border-color:#10b981">
+              <div class="q-tile-t">💬 Форум</div>
+              <div class="q-tile-s">Заявки и жалобы</div>
+            </a>
+            <a href="https://t.me/aurrpoff" target="_blank" class="q-tile" style="border-color:#3b82f6">
+              <div class="q-tile-t">🌐 ВКонтакте</div>
+              <div class="q-tile-s">Сообщество</div>
+            </a>
+          </div>
+
+          <div class="sec-title" style="display:flex;justify-content:space-between;margin-top:18px;">
+            <span style="color:#fff;font-size:13px;">📰 СВЕЖИЕ НОВОСТИ</span>
+            <span style="color:#38bdf8;cursor:pointer" onclick="switchTab('news')">Все новости →</span>
+          </div>
+          <div id="homeNewsList"></div>
+        </div>
+
+        <div class="phone-scroll" id="tabNews" style="display:none">
+          <div class="l-brand-title" style="margin-bottom:4px;">НОВОСТИ AURORA RP</div>
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:14px;">Все публикации из вашего Telegram-бота</div>
+          <div id="fullNewsList"></div>
+        </div>
+
+        <div class="phone-scroll" id="tabSettings" style="display:none">
+          <div class="l-brand-title" style="margin-bottom:12px;">НАСТРОЙКИ SAMP 0.3.7</div>
+          <div class="l-card">
+            <div style="font-size:13px;font-weight:700;margin-bottom:8px;">• Новый интерфейс / Системная клавиатура</div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:8px;">• Полноэкранный режим / Счётчик FPS</div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:8px;">• Голосовой чат / Время в чате (/timestamp)</div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:8px;">• CLEO / AML / MonetLoader / ModLoader</div>
+            <div style="font-size:13px;font-weight:700;color:#38bdf8;">• Лимит 60 / 90 / 120 FPS + Кэш LITE / FULL</div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <button class="nav-tab active" id="btnTabHome" onclick="switchTab('home')">Главная</button>
+          <button class="nav-tab" id="btnTabNews" onclick="switchTab('news')">Новости</button>
+          <button class="nav-tab" id="btnTabSettings" onclick="switchTab('settings')">Настройки</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПРАВАЯ ЧАСТЬ: ПУЛЬТ TELEGRAM БОТА -->
+    <div class="bot-panel">
+      <div class="tg-header">
+        <div class="tg-avatar">AR</div>
+        <div>
+          <div class="tg-name">Aurora RP — Бот Управления</div>
+          <div class="tg-sub">Админ-панель (живая связь с API)</div>
+        </div>
+      </div>
+      <div class="tg-body">
+        <div class="tg-msg" id="botStatusBox">Загрузка статуса...</div>
+
+        <div class="tg-kb">
+          <button id="toggleEmBtn" class="tg-btn danger" onclick="toggleEmergency()">
+            🚨 ВКЛЮЧИТЬ экстренное обновление
+          </button>
+        </div>
+
+        <div class="add-form">
+          <div style="font-weight:800;font-size:13.5px;color:#fff;">➕ Опубликовать новость в лаунчер</div>
+          <label>Рубрика</label>
+          <select id="newsTag">
+            <option value="ОБНОВЛЕНИЕ">🔥 ОБНОВЛЕНИЕ</option>
+            <option value="НОВОСТЬ">📢 НОВОСТЬ</option>
+            <option value="АКЦИЯ">🎁 АКЦИЯ</option>
+            <option value="ВАЖНО">⚡ ВАЖНО</option>
+          </select>
+          <label>Заголовок</label>
+          <input id="newsTitle" placeholder="Например: Глобальное обновление 2.0!" />
+          <label>Текст новости</label>
+          <textarea id="newsText" rows="3" placeholder="Описание обновления или новости..."></textarea>
+          <button class="tg-btn" style="margin-top:10px;" onclick="addNews()">📤 Опубликовать в лаунчер</button>
+        </div>
+
+        <div class="add-form">
+          <div style="font-weight:800;font-size:13px;color:#fff;margin-bottom:6px;">🗑 Быстрое удаление новостей</div>
+          <div id="adminDeleteList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let currentData = {};
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function copyText(txt, msg) {
+      navigator.clipboard?.writeText(txt);
+      showToast(msg);
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabHome').style.display = tab === 'home' ? 'block' : 'none';
+      document.getElementById('tabNews').style.display = tab === 'news' ? 'block' : 'none';
+      document.getElementById('tabSettings').style.display = tab === 'settings' ? 'block' : 'none';
+      document.getElementById('btnTabHome').classList.toggle('active', tab === 'home');
+      document.getElementById('btnTabNews').classList.toggle('active', tab === 'news');
+      document.getElementById('btnTabSettings').classList.toggle('active', tab === 'settings');
+    }
+
+    function simulatePlay() {
+      const nick = document.getElementById('nickInput').value.trim();
+      if (nick.length < 3) {
+        showToast('Введите игровой РП-никнейм (например: Ivan_Ivanov)');
+        return;
+      }
+      showToast('В APK: запуск GTASA -> вход на 188.127.241.8:7777 под ником ' + nick.replace(/\s+/g, '_'));
+    }
+
+    function renderNewsCard(n) {
+      return `
+        <div class="news-card">
+          <div class="news-top">
+            <span class="news-tag">${n.tag || 'НОВОСТЬ'}</span>
+            <span class="news-date">${n.date || ''}</span>
+          </div>
+          <div class="news-title">${n.title}</div>
+          <div class="news-text">${n.text}</div>
+        </div>
+      `;
+    }
+
+    function applyData(data) {
+      currentData = data;
+      const em = !!data.emergency_update;
+      document.getElementById('playSection').style.display = em ? 'none' : 'block';
+      document.getElementById('emSection').style.display = em ? 'block' : 'none';
+      document.getElementById('emMessage').textContent = data.emergency_message || 'Обновите лаунчер в Телеграмме @aurrpoff';
+      document.getElementById('emLink').href = data.emergency_url || 'https://t.me/aurrpoff';
+      document.getElementById('emBtn').href = data.emergency_url || 'https://t.me/aurrpoff';
+
+      document.getElementById('promoTitle').textContent = '🎁 ПРОМОКОД НОВИЧКАМ: ' + (data.promo_code || '#aurora');
+      document.getElementById('promoDesc').textContent = data.promo_desc || '';
+
+      const news = data.news || [];
+      document.getElementById('homeNewsList').innerHTML = news.slice(0, 3).map(renderNewsCard).join('');
+      document.getElementById('fullNewsList').innerHTML = news.map(renderNewsCard).join('');
+
+      // Bot status
+      const botBox = document.getElementById('botStatusBox');
+      const toggleBtn = document.getElementById('toggleEmBtn');
+      if (em) {
+        botBox.innerHTML = '🔴 <b>ЭКСТРЕННОЕ ОБНОВЛЕНИЕ ВКЛЮЧЕНО!</b><br>Кнопка «ИГРАТЬ» скрыта в лаунчере, игрокам показана ссылка на <b>@aurrpoff</b>.';
+        toggleBtn.textContent = '✅ ВЫКЛЮЧИТЬ экстренное обновление (вернуть кнопку ИГРАТЬ)';
+        toggleBtn.className = 'tg-btn success';
+      } else {
+        botBox.innerHTML = '🟢 <b>Штатный режим работы</b><br>Кнопка «ИГРАТЬ» активна (прямой заход на <code>188.127.241.8:7777</code>). Новостей: <b>' + news.length + '</b>';
+        toggleBtn.textContent = '🚨 ВКЛЮЧИТЬ экстренное обновление (скрыть кнопку ИГРАТЬ)';
+        toggleBtn.className = 'tg-btn danger';
+      }
+
+      document.getElementById('adminDeleteList').innerHTML = news.map(n => `
+        <button class="tg-btn" style="background:#1e293b;font-size:12px;text-align:left;" onclick="deleteNews('${n.id}')">
+          🗑 Удалить: ${n.title}
+        </button>
+      `).join('');
+    }
+
+    async function loadLauncher() {
+      const r = await fetch('/api/launcher');
+      const data = await r.json();
+      applyData(data);
+    }
+
+    async function loadServer() {
+      const r = await fetch('/api/server-status');
+      const s = await r.json();
+      const badge = document.getElementById('srvBadge');
+      if (s.online) {
+        badge.textContent = '● СЕРВЕР ОНЛАЙН';
+        badge.className = 'srv-badge';
+        document.getElementById('srvName').textContent = `${s.hostname} (${s.gamemode})`;
+        document.getElementById('srvPlayers').textContent = `Игроков: ${s.players} / ${s.max_players}`;
+        document.getElementById('srvPing').textContent = `• ${s.ping_ms} мс`;
+        const pct = Math.max(8, Math.min(100, Math.round((s.players / Math.max(1, s.max_players)) * 100)));
+        document.getElementById('srvBar').style.width = pct + '%';
+      } else {
+        badge.textContent = '● ОФФЛАЙН';
+        badge.className = 'srv-badge offline';
+      }
+    }
+
+    async function toggleEmergency() {
+      const r = await fetch('/api/demo/toggle-emergency', { method: 'POST', body: '{}' });
+      const res = await r.json();
+      if (res.ok) {
+        applyData(res.data);
+        showToast(res.data.emergency_update ? '🚨 Кнопка ИГРАТЬ скрыта!' : '✅ Кнопка ИГРАТЬ возвращена!');
+      }
+    }
+
+    async function addNews() {
+      const tag = document.getElementById('newsTag').value;
+      const title = document.getElementById('newsTitle').value.trim();
+      const text = document.getElementById('newsText').value.trim();
+      if (!title || !text) {
+        showToast('Заполните заголовок и текст новости!');
+        return;
+      }
+      const r = await fetch('/api/demo/add-news', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tag, title, text })
+      });
+      const res = await r.json();
+      if (res.ok) {
+        document.getElementById('newsTitle').value = '';
+        document.getElementById('newsText').value = '';
+        applyData(res.data);
+        showToast('📰 Новость добавлена в лаунчер!');
+      }
+    }
+
+    async function deleteNews(id) {
+      const r = await fetch('/api/demo/delete-news', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      const res = await r.json();
+      if (res.ok) {
+        applyData(res.data);
+        showToast('Новость удалена!');
+      }
+    }
+
+    loadLauncher();
+    loadServer();
+  </script>
+</body>
+</html>
